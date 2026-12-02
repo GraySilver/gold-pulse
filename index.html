@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="黄金观测台：实时追踪现货黄金价格、近一年走势、央行购金、ETF资金流、关键宏观因素与权威机构预测。">
+<title>黄金观测台 · Gold Pulse</title>
+<style>
+  :root{
+    --bg:#070809;
+    --bg-soft:#0b0d0f;
+    --panel:#101214;
+    --panel-2:#141719;
+    --panel-3:#171a1c;
+    --line:rgba(240,233,219,.09);
+    --line-strong:rgba(240,233,219,.17);
+    --text:#f2eee5;
+    --muted:#9b9d95;
+    --muted-2:#6e726c;
+    --gold:#d6af67;
+    --gold-bright:#f1d391;
+    --gold-deep:#8e682d;
+    --up:#72c29d;
+    --down:#d87b6d;
+    --blue:#8da9b8;
+    --serif:"Songti SC","Noto Serif SC","STSong","SimSun",serif;
+    --sans:"Avenir Next","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:"SFMono-Regular","Roboto Mono","IBM Plex Mono",Menlo,monospace;
+    --radius:20px;
+    --max:1320px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    color:var(--text);
+    background:
+      radial-gradient(1100px 600px at 8% -8%,rgba(184,137,55,.10),transparent 60%),
+      radial-gradient(900px 600px at 96% 4%,rgba(87,110,122,.09),transparent 62%),
+      var(--bg);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    opacity:.045;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  }
+  ::selection{background:rgba(214,175,103,.28);color:#fff}
+  a{color:inherit;text-decoration:none}
+  button,input{font:inherit}
+  button{color:inherit}
+  h1,h2,h3,h4,p{margin:0}
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+  .skip-link{
+    position:fixed;left:16px;top:-60px;z-index:200;
+    background:var(--gold);color:#111;padding:10px 16px;border-radius:8px;
+    transition:top .2s ease;
+  }
+  .skip-link:focus{top:16px}
+  .container{width:min(var(--max),calc(100% - 56px));margin-inline:auto;position:relative;z-index:1}
+  .site-shell{position:relative;z-index:1}
+
+  /* header */
+  .site-header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(7,8,9,.76);
+    backdrop-filter:blur(18px) saturate(130%);
+    -webkit-backdrop-filter:blur(18px) saturate(130%);
+    border-bottom:1px solid transparent;
+    transition:border-color .25s ease,background .25s ease;
+  }
+  .site-header.scrolled{border-color:var(--line);background:rgba(7,8,9,.9)}
+  .header-inner{height:70px;display:flex;align-items:center;gap:36px}
+  .brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .brand-mark{
+    width:32px;height:32px;border:1px solid rgba(214,175,103,.55);border-radius:50%;
+    display:grid;place-items:center;position:relative;
+    font-family:var(--serif);font-size:13px;color:var(--gold-bright);
+    background:radial-gradient(circle at 35% 30%,rgba(240,211,145,.16),transparent 65%);
+  }
+  .brand-mark::after{
+    content:"";position:absolute;inset:4px;border:1px solid rgba(214,175,103,.2);border-radius:50%;
+  }
+  .brand-copy{line-height:1.1}
+  .brand-name{font-family:var(--serif);font-size:18px;letter-spacing:.08em}
+  .brand-sub{display:block;margin-top:5px;font-family:var(--mono);font-size:8px;letter-spacing:.22em;color:var(--muted-2)}
+  .main-nav{display:flex;align-items:center;gap:26px;margin-left:auto}
+  .main-nav a{
+    font-size:12px;color:var(--muted);letter-spacing:.04em;
+    position:relative;padding:27px 0;transition:color .2s ease;
+  }
+  .main-nav a::after{
+    content:"";position:absolute;left:0;right:0;bottom:17px;height:1px;background:var(--gold);
+    transform:scaleX(0);transform-origin:left;transition:transform .2s ease;
+  }
+  .main-nav a:hover,.main-nav a.active{color:var(--text)}
+  .main-nav a.active::after{transform:scaleX(1)}
+  .header-meta{display:flex;align-items:center;gap:12px;padding-left:22px;border-left:1px solid var(--line)}
+  .header-clock{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+  .header-clock b{color:var(--text);font-weight:500}
+  .status-light{
+    width:7px;height:7px;border-radius:50%;background:var(--up);
+    box-shadow:0 0 0 4px rgba(114,194,157,.1),0 0 14px rgba(114,194,157,.55);
+    flex:0 0 auto;
+  }
+  .status-light.warn{background:var(--gold);box-shadow:0 0 0 4px rgba(214,175,103,.1),0 0 14px rgba(214,175,103,.45)}
+  .status-light.off{background:var(--down);box-shadow:0 0 0 4px rgba(216,123,109,.1)}
+  .menu-toggle{display:none;background:none;border:0;padding:8px;color:var(--muted)}
+  .menu-toggle span{display:block;width:18px;height:1px;background:currentColor;margin:5px 0}
+  .scroll-progress{
+    height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    transform-origin:left;transform:scaleX(0);opacity:.75;
+  }
+
+  /* ticker */
+  .ticker{position:relative;z-index:20;border-bottom:1px solid var(--line);background:#090a0b}
+  .ticker-inner{width:min(var(--max),calc(100% - 56px));margin-inline:auto;display:flex;align-items:center;gap:22px}
+  .ticker-label{
+    display:flex;align-items:center;gap:9px;flex:0 0 auto;padding:12px 21px 12px 0;
+    border-right:1px solid var(--line);font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:var(--muted-2)
+  }
+  .ticker-label .status-light{width:5px;height:5px;box-shadow:0 0 10px rgba(114,194,157,.65)}
+  .ticker-track{display:flex;align-items:center;gap:26px;overflow-x:auto;scrollbar-width:none;padding:12px 0}
+  .ticker-track::-webkit-scrollbar{display:none}
+  .ticker-item{
+    display:flex;align-items:baseline;gap:7px;white-space:nowrap;
+    font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:var(--muted)
+  }
+  .ticker-item b{font-weight:500;color:var(--text)}
+  .ticker-item em{font-style:normal;font-size:9px;color:var(--muted-2)}
+  .ticker-item .up{color:var(--up)}
+  .ticker-item .down{color:var(--down)}
+  .ticker-divider{width:1px;height:10px;background:var(--line);flex:0 0 auto}
+
+  /* section basics */
+  main{position:relative;z-index:1}
+  section{scroll-margin-top:108px}
+  .section{padding-top:82px}
+  .panel{
+    background:
+      linear-gradient(145deg,rgba(255,255,255,.026),rgba(255,255,255,.008) 40%,rgba(255,255,255,.015)),
+      var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:0 26px 80px rgba(0,0,0,.18);
+  }
+  .section-heading{
+    display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);
+    gap:40px;align-items:end;margin-bottom:26px;
+  }
+  .section-index{
+    display:flex;align-items:center;gap:10px;margin-bottom:14px;
+    font-family:var(--mono);font-size:9px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;
+  }
+  .section-index::before{content:"";width:22px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+  .section-title{
+    font-family:var(--serif);font-size:clamp(30px,3.5vw,46px);font-weight:400;
+    line-height:1.24;letter-spacing:-.025em;
+  }
+  .section-title em{font-style:normal;color:var(--gold-bright)}
+  .section-lead{font-size:13.5px;line-height:1.9;color:var(--muted);max-width:480px;justify-self:end}
+  .section-note{font-family:var(--mono);font-size:9px;line-height:1.65;color:var(--muted-2);letter-spacing:.02em}
+  .mini-label{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--muted-2);text-transform:uppercase}
+
+  /* hero */
+  .hero-section{padding-top:34px}
+  .hero-card{
+    position:relative;overflow:hidden;
+    display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,.8fr);
+    min-height:396px;border-radius:24px;
+    border:1px solid rgba(214,175,103,.19);
+    background:
+      radial-gradient(780px 420px at 10% -30%,rgba(214,175,103,.17),transparent 64%),
+      radial-gradient(600px 360px at 84% 120%,rgba(84,105,116,.11),transparent 70%),
+      linear-gradient(135deg,#111315 0%,#0c0e0f 58%,#101214 100%);
+    box-shadow:0 40px 110px rgba(0,0,0,.34);
+  }
+  .hero-card::before{
+    content:"XAU";position:absolute;right:-12px;bottom:-78px;
+    font-family:var(--serif);font-size:280px;letter-spacing:-.09em;line-height:1;
+    color:rgba(240,233,219,.022);pointer-events:none;
+  }
+  .hero-card::after{
+    content:"";position:absolute;width:440px;height:440px;border-radius:50%;right:8%;top:-310px;
+    border:1px solid rgba(214,175,103,.09);box-shadow:0 0 0 60px rgba(214,175,103,.018),0 0 0 120px rgba(214,175,103,.012);
+    pointer-events:none;
+  }
+  .hero-main{
+    position:relative;z-index:1;display:flex;flex-direction:column;
+    padding:42px 46px 27px;border-right:1px solid var(--line);
+  }
+  .eyebrow{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;
+  }
+  .eyebrow .badge{
+    border:1px solid rgba(214,175,103,.25);border-radius:999px;padding:5px 9px;
+    color:var(--gold);background:rgba(214,175,103,.045);letter-spacing:.12em;
+  }
+  .eyebrow .divider{width:1px;height:10px;background:var(--line-strong)}
+  .price-line{display:flex;align-items:flex-start;gap:8px;margin-top:24px;flex-wrap:wrap}
+  .price-currency{font-family:var(--mono);font-size:22px;color:var(--gold);margin-top:13px}
+  .price-value{
+    font-family:var(--mono);font-size:clamp(62px,7.2vw,104px);line-height:.93;font-weight:500;
+    letter-spacing:-.075em;font-variant-numeric:tabular-nums;
+    background:linear-gradient(180deg,#fff7e4 8%,#f0d08b 52%,#b58a3d 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 10px 34px rgba(214,175,103,.12));
+  }
+  .price-unit{align-self:flex-end;margin-bottom:12px;font-family:var(--mono);font-size:11px;color:var(--muted-2);letter-spacing:.04em}
+  .price-line.flash-up .price-value{animation:goldFlashUp .9s ease}
+  .price-line.flash-down .price-value{animation:goldFlashDown .9s ease}
+  @keyframes goldFlashUp{0%,100%{filter:drop-shadow(0 10px 34px rgba(214,175,103,.12))}35%{filter:drop-shadow(0 0 32px rgba(114,194,157,.5))}}
+  @keyframes goldFlashDown{0%,100%{filter:drop-shadow(0 10px 34px rgba(214,175,103,.12))}35%{filter:drop-shadow(0 0 30px rgba(216,123,109,.45))}}
+  .change-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-family:var(--mono);font-size:11px}
+  .change-pill{
+    display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 9px;
+    background:rgba(114,194,157,.09);color:var(--up);border:1px solid rgba(114,194,157,.18);
+  }
+  .change-pill.negative{background:rgba(216,123,109,.09);color:var(--down);border-color:rgba(216,123,109,.18)}
+  .change-pill.flat{background:rgba(255,255,255,.04);color:var(--muted);border-color:var(--line)}
+  .change-abs{color:var(--muted)}
+  .change-context{color:var(--muted-2);font-family:var(--sans);font-size:11px}
+  .hero-quick{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    margin-top:auto;padding-top:26px;border-top:1px solid var(--line);
+  }
+  .quick-cell{padding:0 15px;border-right:1px solid var(--line)}
+  .quick-cell:first-child{padding-left:0}
+  .quick-cell:last-child{border-right:0;padding-right:0}
+  .quick-cell span{display:block;font-size:9.5px;color:var(--muted-2);letter-spacing:.02em;white-space:nowrap}
+  .quick-cell strong{display:block;margin-top:6px;font-family:var(--mono);font-size:15px;font-weight:500;letter-spacing:-.02em;white-space:nowrap}
+  .quick-cell small{display:block;margin-top:4px;font-size:8.5px;color:var(--muted-2);white-space:nowrap}
+  .hero-update{
+    display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:22px;
+    font-family:var(--mono);font-size:9px;color:var(--muted-2);letter-spacing:.02em;
+  }
+  .hero-update .live-state{display:flex;align-items:center;gap:7px;color:var(--muted)}
+  .hero-update .status-light{width:6px;height:6px}
+  .refresh-btn{
+    margin-left:auto;display:inline-flex;align-items:center;gap:7px;
+    background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:8px;
+    color:var(--muted);padding:7px 10px;font-size:9px;cursor:pointer;transition:.2s ease;
+  }
+  .refresh-btn:hover{color:var(--text);border-color:var(--line-strong);background:rgba(255,255,255,.06)}
+  .refresh-btn:disabled{opacity:.6;cursor:wait}
+  .refresh-btn svg{width:12px;height:12px}
+  .refresh-btn.loading svg{animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hero-side{
+    position:relative;z-index:1;display:flex;flex-direction:column;
+    padding:34px 34px 28px;background:rgba(255,255,255,.012);
+  }
+  .side-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .side-head h2{font-family:var(--mono);font-size:9px;font-weight:400;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+  .side-head .tag{
+    border:1px solid var(--line);border-radius:999px;padding:4px 7px;
+    font-family:var(--mono);font-size:7.5px;letter-spacing:.08em;color:var(--muted-2);
+  }
+  .temp-values{display:flex;align-items:flex-end;gap:38px;margin-top:24px}
+  .temp-value strong{
+    display:block;font-family:var(--mono);font-size:42px;line-height:1;font-weight:400;letter-spacing:-.05em;
+  }
+  .temp-value span{display:block;margin-top:8px;font-size:9.5px;color:var(--muted-2)}
+  .temp-value.short strong{color:var(--gold-bright)}
+  .temp-value.mid strong{color:var(--blue)}
+  .temp-bars{display:grid;gap:9px;margin-top:22px}
+  .temp-bar{display:grid;grid-template-columns:1fr 28px;gap:9px;align-items:center}
+  .temp-track{height:2px;background:rgba(255,255,255,.09);position:relative;overflow:hidden}
+  .temp-track i{position:absolute;inset:0 auto 0 0;width:var(--fill,40%);background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright))}
+  .temp-bar:nth-child(2) .temp-track i{background:linear-gradient(90deg,#516a76,var(--blue))}
+  .temp-bar b{font-family:var(--mono);font-size:8px;color:var(--muted-2);font-weight:400;text-align:right}
+  .temp-copy{margin-top:14px;font-size:11px;line-height:1.75;color:var(--muted)}
+  .side-factors{
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:auto;
+    border:1px solid var(--line);background:var(--line);border-radius:10px;overflow:hidden;
+  }
+  .side-factor{background:#0e1012;padding:13px 13px 12px}
+  .side-factor span{display:block;font-size:8.5px;color:var(--muted-2)}
+  .side-factor strong{display:block;margin-top:4px;font-family:var(--mono);font-size:15px;font-weight:500}
+  .side-factor em{display:block;margin-top:2px;font-style:normal;font-size:8px;color:var(--muted-2);white-space:nowrap}
+  .side-factor em.up{color:var(--up)}
+  .side-factor em.warn{color:var(--gold)}
+
+  /* trend */
+  .trend-grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(290px,.65fr);gap:16px}
+  .chart-card{padding:26px 26px 16px;overflow:hidden}
+  .chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+  .chart-kicker{font-size:10px;color:var(--muted);letter-spacing:.03em}
+  .chart-kicker strong{display:block;margin-top:8px;font-family:var(--serif);font-size:22px;font-weight:400;letter-spacing:-.02em}
+  .chart-live{text-align:right}
+  .chart-live span{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--muted-2);text-transform:uppercase}
+  .chart-live strong{display:block;margin-top:6px;font-family:var(--mono);font-size:20px;font-weight:500;letter-spacing:-.04em}
+  .chart-live em{display:block;margin-top:3px;font-family:var(--mono);font-style:normal;font-size:9px;color:var(--up)}
+  .chart-live em.negative{color:var(--down)}
+  .chart-legend{display:flex;align-items:center;gap:15px;margin-top:14px;font-size:9px;color:var(--muted-2)}
+  .legend-item{display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .legend-line{width:18px;height:1px;background:var(--gold);position:relative}
+  .legend-line::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold);position:absolute;right:-1px;top:-1.5px}
+  .legend-wick{width:1px;height:10px;background:var(--muted);border-top:2px solid var(--muted)}
+  .legend-current{width:6px;height:6px;border-radius:50%;background:var(--gold-bright);box-shadow:0 0 0 3px rgba(241,211,145,.13)}
+  .chart-wrap{position:relative;min-height:330px;margin-top:7px;outline:none}
+  .chart-wrap svg{display:block;width:100%;height:auto;overflow:visible}
+  .chart-tooltip{
+    position:absolute;z-index:5;pointer-events:none;opacity:0;transform:translateY(5px);
+    background:rgba(14,16,18,.97);border:1px solid var(--line-strong);border-radius:8px;
+    padding:9px 11px;min-width:112px;box-shadow:0 14px 40px rgba(0,0,0,.4);
+    transition:opacity .12s ease,transform .12s ease;
+  }
+  .chart-tooltip.show{opacity:1;transform:translateY(0)}
+  .chart-tooltip .tt-date{font-family:var(--mono);font-size:8px;letter-spacing:.08em;color:var(--muted-2)}
+  .chart-tooltip .tt-price{margin-top:4px;font-family:var(--mono);font-size:16px;color:var(--gold-bright)}
+  .chart-tooltip .tt-change{margin-top:2px;font-family:var(--mono);font-size:8px;color:var(--muted)}
+  .chart-foot{display:flex;justify-content:space-between;gap:16px;margin-top:2px;padding-top:12px;border-top:1px solid var(--line);font-size:8.5px;color:var(--muted-2);line-height:1.6}
+  .chart-foot span:last-child{text-align:right;white-space:nowrap}
+  .stats-card{padding:29px 27px;display:flex;flex-direction:column;gap:0}
+  .stat-main{padding-bottom:22px;border-bottom:1px solid var(--line)}
+  .stat-main .mini-label{margin-bottom:10px}
+  .stat-big{font-family:var(--mono);font-size:48px;line-height:1;letter-spacing:-.07em;font-weight:400;color:var(--down)}
+  .stat-big.up{color:var(--up)}
+  .stat-main p{margin-top:9px;font-size:11px;line-height:1.65;color:var(--muted)}
+  .stat-pair{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:20px 0;border-bottom:1px solid var(--line)}
+  .stat-pair div:first-child{border-right:1px solid var(--line);padding-right:16px}
+  .stat-pair div:last-child{padding-left:16px}
+  .stat-pair span{display:block;font-size:9px;color:var(--muted-2);line-height:1.4}
+  .stat-pair strong{display:block;margin-top:7px;font-family:var(--mono);font-size:23px;font-weight:400;letter-spacing:-.04em}
+  .stat-pair small{display:block;margin-top:4px;font-size:8.5px;color:var(--muted-2)}
+  .position-card{padding:20px 0;border-bottom:1px solid var(--line)}
+  .position-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .position-head span{font-size:9px;color:var(--muted-2)}
+  .position-head b{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--gold)}
+  .position-track{height:5px;margin-top:14px;position:relative;border-radius:999px;background:linear-gradient(90deg,rgba(216,123,109,.5),rgba(214,175,103,.74),rgba(114,194,157,.55))}
+  .position-track i{
+    position:absolute;top:50%;left:var(--pos,10%);width:10px;height:10px;border-radius:50%;
+    transform:translate(-50%,-50%);background:#fff5dc;border:2px solid #17191b;box-shadow:0 0 0 2px rgba(241,211,145,.72),0 0 18px rgba(241,211,145,.35);
+  }
+  .position-scale{display:flex;justify-content:space-between;margin-top:9px;font-family:var(--mono);font-size:8px;color:var(--muted-2)}
+  .extreme-list{padding-top:18px;display:grid;gap:11px}
+  .extreme-row{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:9.5px;color:var(--muted-2)}
+  .extreme-row span{display:flex;align-items:center;gap:7px}
+  .extreme-row i{display:block;width:5px;height:5px;border-radius:50%;background:var(--up)}
+  .extreme-row:first-child i{background:var(--gold)}
+  .extreme-row strong{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--text)}
+  .event-rail{
+    display:grid;grid-template-columns:repeat(5,1fr);margin-top:16px;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .event-item{padding:20px 18px 20px 0;position:relative;min-width:0}
+  .event-item:not(:last-child){border-right:1px solid var(--line);margin-right:18px}
+  .event-item::before{
+    content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;
+    background:var(--panel);border:1px solid var(--gold);
+  }
+  .event-item:first-child::before{background:var(--gold);box-shadow:0 0 0 4px rgba(214,175,103,.1)}
+  .event-date{font-family:var(--mono);font-size:8px;letter-spacing:.08em;color:var(--gold)}
+  .event-item h3{margin-top:9px;font-size:12px;font-weight:500;line-height:1.5}
+  .event-item p{margin-top:5px;font-size:9px;line-height:1.65;color:var(--muted-2)}
+
+  /* drivers */
+  .drivers-intro{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .drivers-intro p{font-size:11.5px;line-height:1.7;color:var(--muted);max-width:720px}
+  .drivers-intro strong{color:var(--text);font-weight:500}
+  .signal-badge{
+    display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;
+    border:1px solid rgba(216,123,109,.18);background:rgba(216,123,109,.055);
+    font-size:9px;color:var(--down);white-space:nowrap;
+  }
+  .signal-badge i{width:5px;height:5px;border-radius:50%;background:currentColor}
+  .signal-badge.neutral{border-color:rgba(214,175,103,.22);background:rgba(214,175,103,.05);color:var(--gold)}
+  .factors-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .factor-card{
+    position:relative;overflow:hidden;padding:23px 22px 21px;min-height:240px;
+    background:linear-gradient(145deg,rgba(255,255,255,.03),transparent 60%),var(--panel);
+    border:1px solid var(--line);border-radius:16px;
+    transition:transform .28s ease,border-color .28s ease,background .28s ease;
+  }
+  .factor-card:hover{transform:translateY(-3px);border-color:rgba(214,175,103,.24);background:linear-gradient(145deg,rgba(214,175,103,.055),transparent 60%),var(--panel-2)}
+  .factor-card::after{
+    content:attr(data-num);position:absolute;right:16px;bottom:2px;
+    font-family:var(--serif);font-size:56px;color:rgba(240,233,219,.026);pointer-events:none;
+  }
+  .factor-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .factor-num{font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:var(--gold)}
+  .factor-signal{font-size:8px;letter-spacing:.02em;padding:4px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted-2);white-space:nowrap}
+  .factor-signal.bear{color:var(--down);border-color:rgba(216,123,109,.18);background:rgba(216,123,109,.055)}
+  .factor-signal.bull{color:var(--up);border-color:rgba(114,194,157,.18);background:rgba(114,194,157,.055)}
+  .factor-signal.mixed{color:var(--gold);border-color:rgba(214,175,103,.18);background:rgba(214,175,103,.055)}
+  .factor-card h3{margin-top:18px;font-family:var(--serif);font-size:20px;font-weight:400;letter-spacing:-.01em}
+  .factor-card p{margin-top:10px;font-size:10.5px;line-height:1.8;color:var(--muted);min-height:75px}
+  .factor-card p b{color:var(--text);font-weight:500}
+  .weight-row{display:flex;align-items:center;gap:10px;margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}
+  .weight-label{font-family:var(--mono);font-size:7.5px;color:var(--muted-2);white-space:nowrap}
+  .weight-track{flex:1;height:2px;background:rgba(255,255,255,.08);overflow:hidden}
+  .weight-fill{height:100%;width:var(--w);background:linear-gradient(90deg,var(--gold-deep),var(--gold));transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1) .15s}
+  .in .weight-fill{transform:scaleX(1)}
+  .weight-row em{font-family:var(--mono);font-style:normal;font-size:8px;color:var(--muted-2)}
+  .factor-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:8.5px;color:var(--muted-2)}
+  .factor-foot strong{font-weight:400;color:var(--text)}
+
+  /* forecast */
+  .forecast-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.6fr);gap:16px}
+  .forecast-panel{padding:23px 22px 16px;min-width:0}
+  .forecast-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:15px}
+  .forecast-head h3{font-family:var(--serif);font-size:21px;font-weight:400}
+  .forecast-head p{margin-top:6px;font-size:9.5px;color:var(--muted-2);line-height:1.6}
+  .forecast-legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:2px;font-size:8px;color:var(--muted-2);white-space:nowrap}
+  .forecast-legend span{display:flex;align-items:center;gap:5px}
+  .legend-dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .legend-dot.long{background:var(--blue)}
+  .forecast-scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.12) transparent;padding-bottom:4px}
+  .forecast-scroll::-webkit-scrollbar{height:4px}
+  .forecast-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:4px}
+  .forecast-mobile{display:none}
+  .f-map{display:grid;grid-template-columns:156px minmax(660px,1fr);min-width:816px;padding-top:2px}
+  .f-names{display:grid;grid-template-rows:28px repeat(7,49px);border-right:1px solid var(--line)}
+  .f-name{padding:14px 14px 0 0;border-bottom:1px solid rgba(255,255,255,.045)}
+  .f-name strong{display:block;font-size:10.5px;font-weight:500;white-space:nowrap}
+  .f-name span{display:block;margin-top:3px;font-family:var(--mono);font-size:7.5px;color:var(--muted-2);white-space:nowrap}
+  .f-area{position:relative;min-width:0}
+  .f-axis{position:relative;height:28px;border-bottom:1px solid var(--line)}
+  .f-axis span{
+    position:absolute;top:0;transform:translateX(-50%);
+    font-family:var(--mono);font-size:8px;color:var(--muted-2);white-space:nowrap;
+  }
+  .f-axis span:first-child{transform:none}
+  .f-axis span:last-child{transform:translateX(-100%)}
+  .f-gridline{position:absolute;top:28px;bottom:0;width:1px;background:rgba(255,255,255,.045);pointer-events:none}
+  .f-row{position:relative;height:49px;border-bottom:1px solid rgba(255,255,255,.045)}
+  .f-range{position:absolute;top:24px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--blue));opacity:.72}
+  .f-dot{
+    position:absolute;top:19px;width:10px;height:10px;border-radius:50%;
+    transform:translateX(-50%);background:var(--panel);border:1.5px solid var(--gold);
+    box-shadow:0 0 0 3px rgba(214,175,103,.05);
+  }
+  .f-dot.solid{background:var(--gold)}
+  .f-dot.long{border-color:var(--blue)}
+  .f-dot.long.solid{background:var(--blue)}
+  .f-dot span{
+    position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+    font-family:var(--mono);font-size:8px;color:var(--muted);background:var(--panel);
+    padding:1px 3px;white-space:nowrap;border-radius:2px;
+  }
+  .f-dot.long span{color:var(--blue)}
+  .f-current{
+    position:absolute;top:24px;bottom:0;left:var(--current,6.3%);width:1px;
+    background:linear-gradient(180deg,rgba(242,238,229,.58),rgba(242,238,229,.12));
+    border-left:1px dashed rgba(242,238,229,.55);pointer-events:none;z-index:2;
+  }
+  .f-current::before{
+    content:"";position:absolute;top:-3px;left:-3px;width:6px;height:6px;border-radius:50%;
+    background:var(--text);box-shadow:0 0 0 3px rgba(242,238,229,.1);
+  }
+  .f-current span{
+    position:absolute;bottom:2px;left:5px;white-space:nowrap;
+    font-family:var(--mono);font-size:7.5px;color:var(--text);background:rgba(16,18,20,.92);padding:2px 4px;
+  }
+  .forecast-footnote{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:8px;line-height:1.6;color:var(--muted-2)}
+  .forecast-aside{display:flex;flex-direction:column;gap:0;padding:7px 24px;background:linear-gradient(160deg,rgba(214,175,103,.05),transparent 55%),var(--panel)}
+  .forecast-aside-block{padding:17px 0;border-bottom:1px solid var(--line)}
+  .forecast-aside-block:last-child{border-bottom:0}
+  .forecast-aside-block .mini-label{font-size:8px;letter-spacing:.14em}
+  .forecast-aside-block strong{
+    display:block;margin-top:8px;font-family:var(--mono);font-size:22px;font-weight:400;letter-spacing:-.04em;color:var(--gold-bright);
+  }
+  .forecast-aside-block p{margin-top:7px;font-size:9.5px;line-height:1.7;color:var(--muted)}
+  .forecast-aside-block p b{color:var(--text);font-weight:500}
+  .forecast-aside-block .risk{color:var(--down)}
+  .scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  .scenario-card{padding:20px 21px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.015);position:relative;overflow:hidden}
+  .scenario-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--tone)}
+  .scenario-card.pressure{--tone:var(--down)}
+  .scenario-card.base{--tone:var(--gold)}
+  .scenario-card.up{--tone:var(--up)}
+  .scenario-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .scenario-head span{font-family:var(--mono);font-size:8px;letter-spacing:.13em;color:var(--tone);text-transform:uppercase}
+  .scenario-head em{font-style:normal;font-size:8px;color:var(--muted-2)}
+  .scenario-card h3{margin-top:12px;font-family:var(--mono);font-size:24px;font-weight:400;letter-spacing:-.04em}
+  .scenario-card p{margin-top:7px;font-size:9.5px;line-height:1.7;color:var(--muted)}
+  .scenario-triggers{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+  .scenario-triggers span{border:1px solid var(--line);border-radius:999px;padding:3px 7px;font-size:8px;color:var(--muted-2)}
+
+  /* news */
+  .news-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:16px}
+  .news-feature{
+    padding:28px 28px 24px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(500px 280px at 100% 0%,rgba(214,175,103,.12),transparent 70%),
+      linear-gradient(145deg,rgba(255,255,255,.03),transparent 60%),var(--panel);
+  }
+  .news-feature::after{
+    content:"321";position:absolute;right:-10px;bottom:-38px;font-family:var(--serif);
+    font-size:148px;line-height:1;color:rgba(214,175,103,.045);pointer-events:none;
+  }
+  .feature-tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:var(--gold)}
+  .feature-tag i{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .news-feature h3{margin-top:16px;font-family:var(--serif);font-size:clamp(24px,2.5vw,32px);font-weight:400;line-height:1.35;max-width:420px}
+  .news-feature h3 em{font-style:normal;color:var(--gold-bright)}
+  .news-feature > p{margin-top:14px;font-size:10.5px;line-height:1.85;color:var(--muted);max-width:470px}
+  .cbars{margin-top:25px;display:grid;gap:10px;max-width:360px;position:relative;z-index:1}
+  .cbar{display:grid;grid-template-columns:30px 1fr 42px;align-items:center;gap:10px}
+  .cbar span{font-family:var(--mono);font-size:8px;color:var(--muted-2)}
+  .cbar-track{height:13px;background:rgba(255,255,255,.045);border-radius:2px;overflow:hidden}
+  .cbar-track i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,rgba(214,175,103,.32),rgba(214,175,103,.78));border-radius:2px}
+  .cbar:nth-child(3) .cbar-track i{background:linear-gradient(90deg,rgba(241,211,145,.42),var(--gold-bright))}
+  .cbar b{font-family:var(--mono);font-size:9px;font-weight:400;color:var(--text);text-align:right}
+  .feature-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line);position:relative;z-index:1}
+  .feature-foot span{font-size:8px;color:var(--muted-2);line-height:1.5}
+  .source-link{display:inline-flex;align-items:center;gap:5px;font-size:9px;color:var(--gold);white-space:nowrap}
+  .source-link:hover{color:var(--gold-bright)}
+  .news-list{padding:8px 24px}
+  .news-item{display:grid;grid-template-columns:46px 1fr 16px;gap:14px;padding:17px 0;border-bottom:1px solid var(--line);transition:background .2s ease}
+  .news-item:last-child{border-bottom:0}
+  .news-item:hover h4{color:var(--gold-bright)}
+  .news-date{font-family:var(--mono);font-size:8px;color:var(--muted-2);padding-top:3px}
+  .news-date b{display:block;font-size:13px;font-weight:400;color:var(--muted);letter-spacing:-.03em}
+  .news-meta{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+  .news-tag{font-size:7.5px;color:var(--gold);border:1px solid rgba(214,175,103,.16);padding:2px 5px;border-radius:3px;background:rgba(214,175,103,.04)}
+  .news-tag.blue{color:var(--blue);border-color:rgba(141,169,184,.16);background:rgba(141,169,184,.04)}
+  .news-tag.green{color:var(--up);border-color:rgba(114,194,157,.16);background:rgba(114,194,157,.04)}
+  .news-item h4{font-size:11.5px;line-height:1.55;font-weight:500;transition:color .2s ease}
+  .news-item p{margin-top:5px;font-size:8.5px;line-height:1.6;color:var(--muted-2)}
+  .news-arrow{font-size:11px;color:var(--muted-2);padding-top:3px;transition:color .2s ease,transform .2s ease}
+  .news-item:hover .news-arrow{color:var(--gold);transform:translate(2px,-2px)}
+
+  /* watch */
+  .watch-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .watch-card{padding:25px 26px}
+  .watch-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .watch-head h3{font-family:var(--serif);font-size:22px;font-weight:400}
+  .watch-head p{margin-top:6px;font-size:9.5px;line-height:1.65;color:var(--muted-2);max-width:390px}
+  .alert-form{display:flex;align-items:flex-end;gap:9px;flex-wrap:wrap;margin-top:20px}
+  .input-wrap{flex:1;min-width:110px}
+  .input-wrap label{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.09em;color:var(--muted-2);margin-bottom:6px}
+  .input-shell{display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.02);padding:0 9px;transition:border-color .2s ease}
+  .input-shell:focus-within{border-color:rgba(214,175,103,.45)}
+  .input-shell span{font-family:var(--mono);font-size:10px;color:var(--muted-2)}
+  .input-shell input{width:100%;border:0;background:transparent;color:var(--text);outline:0;padding:9px 0;font-family:var(--mono);font-size:11px;min-width:0}
+  .input-shell input::placeholder{color:#555b56}
+  .btn-gold{
+    border:1px solid rgba(214,175,103,.35);background:rgba(214,175,103,.1);color:var(--gold-bright);
+    border-radius:8px;padding:9px 13px;font-size:9.5px;cursor:pointer;transition:.2s ease;white-space:nowrap;
+  }
+  .btn-gold:hover{background:rgba(214,175,103,.17);border-color:rgba(214,175,103,.55)}
+  .btn-ghost{border:1px solid var(--line);background:transparent;color:var(--muted-2);border-radius:8px;padding:9px 10px;font-size:9px;cursor:pointer}
+  .btn-ghost:hover{color:var(--text);border-color:var(--line-strong)}
+  .alert-status{display:flex;align-items:center;gap:8px;margin-top:13px;font-size:8.5px;line-height:1.6;color:var(--muted-2)}
+  .alert-status i{width:5px;height:5px;border-radius:50%;background:var(--muted-2);flex:0 0 auto}
+  .alert-status.armed i{background:var(--up);box-shadow:0 0 9px rgba(114,194,157,.6)}
+  .alert-status.triggered{color:var(--gold)}
+  .alert-status.triggered i{background:var(--gold);box-shadow:0 0 12px rgba(214,175,103,.7)}
+  .alert-banner{
+    display:none;margin-top:14px;padding:11px 12px;border:1px solid rgba(214,175,103,.3);
+    border-radius:8px;background:rgba(214,175,103,.08);font-size:9px;line-height:1.65;color:var(--gold-bright);
+  }
+  .alert-banner.show{display:block;animation:bannerIn .35s ease}
+  @keyframes bannerIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .event-list{margin:17px 0 0;padding:0;list-style:none;display:grid;gap:0}
+  .event-row{display:grid;grid-template-columns:66px 1fr;gap:15px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .event-row:last-child{border-bottom:0;padding-bottom:0}
+  .event-time{font-family:var(--mono);font-size:9px;color:var(--gold);padding-top:1px}
+  .event-row h4{font-size:10.5px;font-weight:500}
+  .event-row p{margin-top:4px;font-size:8.5px;line-height:1.6;color:var(--muted-2)}
+
+  /* footer */
+  .site-footer{margin-top:82px;border-top:1px solid var(--line);padding:38px 0 30px;position:relative;z-index:1}
+  .footer-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px}
+  .footer-brand{display:flex;align-items:center;gap:12px}
+  .footer-brand .brand-mark{width:29px;height:29px;font-size:12px}
+  .footer-brand b{font-family:var(--serif);font-size:17px;font-weight:400;letter-spacing:.08em}
+  .footer-copy{margin-top:15px;font-size:9px;line-height:1.8;color:var(--muted-2);max-width:460px}
+  .footer-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:17px;font-family:var(--mono);font-size:8px;color:var(--muted-2)}
+  .footer-meta span{padding-right:14px;border-right:1px solid var(--line)}
+  .footer-meta span:last-child{border:0;padding-right:0}
+  .sources h4{font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:var(--muted);font-weight:400;margin-bottom:12px;text-transform:uppercase}
+  .sources-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 22px}
+  .sources a{font-size:8.5px;line-height:1.5;color:var(--muted-2);transition:color .2s ease}
+  .sources a:hover{color:var(--gold)}
+  .sources a::before{content:"↗";font-size:7px;margin-right:5px;color:#555b56}
+  .disclaimer{margin-top:24px;padding-top:15px;border-top:1px solid var(--line);font-size:8px;line-height:1.7;color:#60655f}
+  .toast-wrap{position:fixed;right:22px;bottom:22px;z-index:100;display:grid;gap:8px;pointer-events:none}
+  .toast{
+    min-width:230px;max-width:340px;padding:11px 14px;border:1px solid var(--line-strong);
+    background:rgba(16,18,20,.97);border-radius:9px;box-shadow:0 18px 50px rgba(0,0,0,.4);
+    font-size:9.5px;line-height:1.6;color:var(--text);
+    animation:toastIn .28s ease;transition:opacity .25s ease,transform .25s ease;
+  }
+  .toast.gold{border-color:rgba(214,175,103,.3)}
+  .toast.gold b{color:var(--gold-bright)}
+  .toast.out{opacity:0;transform:translateY(8px)}
+  @keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:1100px){
+    .main-nav{gap:18px}
+    .hero-card{grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr)}
+    .hero-main{padding:36px 34px 25px}
+    .hero-side{padding:30px 27px 25px}
+    .factors-grid{grid-template-columns:repeat(2,1fr)}
+    .section-heading{grid-template-columns:1.2fr .8fr}
+  }
+  @media (max-width:900px){
+    .main-nav{display:none}
+    .header-meta{margin-left:auto}
+    .hero-card{grid-template-columns:1fr}
+    .hero-main{border-right:0;border-bottom:1px solid var(--line)}
+    .hero-side{min-height:220px}
+    .hero-quick{grid-template-columns:repeat(4,1fr)}
+    .trend-grid,.forecast-grid,.news-grid,.watch-grid,.footer-grid{grid-template-columns:1fr}
+    .stats-card{display:grid;grid-template-columns:1fr 1fr;gap:0 25px}
+    .stat-main{grid-column:1/-1;padding-bottom:20px}
+    .stat-pair{padding-top:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+    .position-card{padding-top:18px}
+    .extreme-list{padding-top:18px}
+    .event-rail{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto}
+    .event-item{border-right:1px solid var(--line)!important;margin-right:18px!important}
+    .section-heading{grid-template-columns:1fr;gap:14px}
+    .section-lead{justify-self:start}
+    .forecast-aside{display:grid;grid-template-columns:repeat(3,1fr);gap:0 20px;padding:5px 22px}
+    .forecast-aside-block{border-bottom:0;border-right:1px solid var(--line);padding-right:18px}
+    .forecast-aside-block:last-child{border-right:0}
+    .scenario-grid{grid-template-columns:1fr}
+    .scenario-card p{min-height:0}
+    .news-feature > p{max-width:100%}
+  }
+  @media (max-width:640px){
+    .container,.ticker-inner{width:calc(100% - 32px)}
+    .header-inner{height:62px;gap:12px}
+    .brand-name{font-size:16px}
+    .brand-sub{font-size:7px}
+    .header-clock{font-size:9px}
+    .header-meta{padding-left:0;border-left:0;gap:7px}
+    .header-meta .hide-mobile{display:none}
+    .site-header{background:rgba(7,8,9,.92)}
+    .ticker-inner{gap:13px}
+    .ticker-label{padding-right:12px;font-size:7px}
+    .ticker-track{gap:17px}
+    .ticker-item{font-size:9px}
+    .section{padding-top:58px}
+    .hero-section{padding-top:20px}
+    .hero-card{border-radius:17px}
+    .hero-main{padding:27px 20px 21px}
+    .hero-side{padding:23px 20px 21px}
+    .eyebrow{font-size:7.5px;gap:7px}
+    .eyebrow .badge{padding:4px 6px}
+    .price-line{margin-top:20px;gap:4px}
+    .price-value{font-size:clamp(49px,15vw,72px)}
+    .price-currency{font-size:16px;margin-top:9px}
+    .price-unit{font-size:8px;margin-bottom:7px}
+    .hero-quick{grid-template-columns:1fr 1fr;row-gap:17px}
+    .quick-cell{padding:0 12px}
+    .quick-cell:nth-child(2){border-right:0}
+    .quick-cell:nth-child(3){padding-left:0}
+    .quick-cell strong{font-size:13px}
+    .hero-update{font-size:8px;gap:7px}
+    .hero-update .source-name,.hero-update .update-label{display:none}
+    .refresh-btn{margin-left:0}
+    .temp-values{gap:30px}
+    .side-factors{margin-top:18px}
+    .section-title{font-size:30px}
+    .section-lead{font-size:12px}
+    .chart-card{padding:20px 16px 13px}
+    .chart-head{gap:10px}
+    .chart-kicker strong{font-size:17px}
+    .chart-live strong{font-size:16px}
+    .chart-legend{gap:9px;font-size:8px;flex-wrap:wrap}
+    .chart-wrap{min-height:285px;margin-top:9px}
+    .chart-foot{display:block;font-size:7.5px}
+    .chart-foot span:last-child{display:block;text-align:left;margin-top:3px;white-space:normal}
+    .stats-card{padding:22px 20px;display:block}
+    .stat-big{font-size:43px}
+    .position-head b{font-size:9px}
+    .event-item{padding:16px 14px 16px 0}
+    .event-item h3{font-size:11px}
+    .factors-grid{grid-template-columns:1fr}
+    .factor-card{min-height:0;padding:21px 20px}
+    .factor-card p{min-height:0}
+    .forecast-panel{padding:19px 14px 12px}
+    .forecast-head{display:block}
+    .forecast-legend{margin-top:9px}
+    .forecast-scroll{display:none}
+    .forecast-mobile{display:grid;margin-top:10px;border-top:1px solid var(--line)}
+    .fm-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line)}
+    .fm-name strong{display:block;font-size:10.5px;font-weight:500}
+    .fm-name span{display:block;margin-top:3px;font-family:var(--mono);font-size:7.5px;color:var(--muted-2)}
+    .fm-values{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap}
+    .fm-values b{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--blue);letter-spacing:-.02em;white-space:nowrap}
+    .fm-values b.short{color:var(--gold-bright)}
+    .fm-values i{font-style:normal;font-size:8px;color:var(--muted-2)}
+    .fm-now{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px 11px;font-family:var(--mono);font-size:8px;color:var(--muted-2)}
+    .fm-now b{font-weight:400;color:var(--text)}
+    .forecast-aside{display:block;padding:4px 19px}
+    .forecast-aside-block{border-right:0;border-bottom:1px solid var(--line);padding:14px 0}
+    .forecast-aside-block:last-child{border-bottom:0}
+    .forecast-aside-block strong{font-size:20px}
+    .scenario-grid{gap:10px}
+    .news-feature{padding:23px 20px 20px}
+    .news-list{padding:7px 18px}
+    .news-item{grid-template-columns:38px 1fr 12px;gap:11px}
+    .news-item h4{font-size:10.5px}
+    .watch-card{padding:21px 20px}
+    .alert-form{gap:7px}
+    .input-wrap{min-width:calc(50% - 4px)}
+    .event-row{grid-template-columns:58px 1fr;gap:10px}
+    .footer-grid{gap:30px}
+    .sources-grid{grid-template-columns:1fr}
+    .footer-meta{gap:8px}
+    .footer-meta span{padding-right:8px}
+    .toast-wrap{left:16px;right:16px;bottom:16px}
+    .toast{max-width:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+    .reveal{opacity:1;transform:none}
+  }
+  @media print{
+    .site-header{position:static}
+    .ticker,.scroll-progress,.toast-wrap{display:none}
+    .reveal{opacity:1!important;transform:none!important}
+    body{background:#fff;color:#111}
+  }
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div class="site-shell">
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#market" aria-label="黄金观测台首页">
+        <span class="brand-mark">Au</span>
+        <span class="brand-copy">
+          <span class="brand-name">黄金观测台</span>
+          <span class="brand-sub">GOLD PULSE · MARKET INTELLIGENCE</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#market" class="active">实时行情</a>
+        <a href="#trend">一年走势</a>
+        <a href="#drivers">关键因素</a>
+        <a href="#forecast">机构预测</a>
+        <a href="#news">市场动态</a>
+      </nav>
+      <div class="header-meta">
+        <span class="status-light" id="headerStatus" aria-hidden="true"></span>
+        <span class="header-clock"><b id="headerTime">--:--:--</b><span class="hide-mobile"> CST</span></span>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <div class="ticker" aria-label="市场行情速览">
+    <div class="ticker-inner">
+      <div class="ticker-label"><span class="status-light" aria-hidden="true"></span> MARKET TAPE</div>
+      <div class="ticker-track">
+        <div class="ticker-item">XAU/USD <b id="tapePrice">3,646.49</b> <span class="up" id="tapeChange">+1.16%</span></div>
+        <span class="ticker-divider" aria-hidden="true"></span>
+        <div class="ticker-item">DXY <b>104.77</b> <em>12/2 盘中</em></div>
+        <span class="ticker-divider" aria-hidden="true"></span>
+        <div class="ticker-item">US 10Y <b>5.05%</b> <em>高位</em></div>
+        <span class="ticker-divider" aria-hidden="true"></span>
+        <div class="ticker-item">USD/CNY <b id="tapeFx">6.6774</b> <em>折算汇率</em></div>
+        <span class="ticker-divider" aria-hidden="true"></span>
+        <div class="ticker-item">黄金ETF <b>4,275t</b> <em>10月末纪录</em></div>
+        <span class="ticker-divider" aria-hidden="true"></span>
+        <div class="ticker-item">FOMC <b>12/8–9</b> <em>加息概率近100%</em></div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="market" class="container hero-section" aria-labelledby="heroTitle">
+      <div class="hero-card reveal">
+        <div class="hero-main">
+          <div class="eyebrow">
+            <span class="badge">XAU / USD · SPOT</span>
+            <span class="divider" aria-hidden="true"></span>
+            <span>全球现货黄金</span>
+            <span class="divider" aria-hidden="true"></span>
+            <span>24 / 5</span>
+          </div>
+          <h1 id="heroTitle" class="sr-only">现货黄金实时价格</h1>
+          <div class="price-line" id="priceLine">
+            <span class="price-currency">$</span>
+            <span class="price-value" id="spotPrice">3,646.49</span>
+            <span class="price-unit">USD / oz</span>
+          </div>
+          <div class="change-row">
+            <span class="change-pill" id="changePill">↑ +1.16%</span>
+            <span class="change-abs" id="changeAbs">+41.70</span>
+            <span class="change-context">较 12/1 纽约尾盘 <span id="prevClose">3,604.79</span></span>
+          </div>
+          <div class="hero-quick">
+            <div class="quick-cell">
+              <span>人民币折算</span>
+              <strong id="cnyGram">¥782.8 / g</strong>
+              <small>不含税费与加工费</small>
+            </div>
+            <div class="quick-cell">
+              <span>每盎司人民币</span>
+              <strong id="cnyOunce">¥24,347</strong>
+              <small>按实时 USD/CNY</small>
+            </div>
+            <div class="quick-cell">
+              <span>金银比</span>
+              <strong id="goldSilver">82.4</strong>
+              <small>XAU / XAG</small>
+            </div>
+            <div class="quick-cell">
+              <span>国内金饰参考</span>
+              <strong>¥1,075–1,093</strong>
+              <small>元 / 克 · 12/2</small>
+            </div>
+          </div>
+          <div class="hero-update">
+            <span class="live-state"><i class="status-light" id="liveDot" aria-hidden="true"></i><span id="liveText">正在连接实时行情</span></span>
+            <span class="divider" aria-hidden="true">·</span>
+            <span class="update-label">更新于 <span id="updatedTime">--:--:--</span></span>
+            <span class="source-name">Gold API</span>
+            <button class="refresh-btn" id="refreshBtn" type="button" aria-label="立即刷新行情">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 3v5h-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              刷新
+            </button>
+            <span id="countdown">60s</span>
+          </div>
+        </div>
+        <aside class="hero-side" aria-label="黄金市场环境概览">
+          <div class="side-head">
+            <h2>环境温度 / MARKET TEMPERATURE</h2>
+            <span class="tag">编辑综合</span>
+          </div>
+          <div class="temp-values">
+            <div class="temp-value short"><strong>38</strong><span>短线 · 1–3个月</span></div>
+            <div class="temp-value mid"><strong>58</strong><span>中期 · 6–18个月</span></div>
+          </div>
+          <div class="temp-bars" aria-hidden="true">
+            <div class="temp-bar"><div class="temp-track"><i style="--fill:38%"></i></div><b>偏弱</b></div>
+            <div class="temp-bar"><div class="temp-track"><i style="--fill:58%"></i></div><b>中性</b></div>
+          </div>
+          <p class="temp-copy">短线由加息与强美元主导；中期看央行购金、财政风险与降息拐点。评分仅作信息可视化。</p>
+          <div class="side-factors">
+            <div class="side-factor"><span>12月加息概率</span><strong>≈100%</strong><em class="warn">12/8–9 FOMC</em></div>
+            <div class="side-factor"><span>美元指数</span><strong>104.77</strong><em class="warn">2025/3以来高位</em></div>
+            <div class="side-factor"><span>10Y 美债</span><strong>5.05%</strong><em>实际利率高企</em></div>
+            <div class="side-factor"><span>Q3 央行购金</span><strong>321t</strong><em class="up">同比 +42%</em></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TREND -->
+    <section id="trend" class="container section" aria-labelledby="trendTitle">
+      <div class="section-heading reveal">
+        <div>
+          <div class="section-index">01 / PRICE HISTORY</div>
+          <h2 class="section-title" id="trendTitle">一年之内，从狂热到<em>重估</em></h2>
+        </div>
+        <p class="section-lead">2026 年现货黄金先冲上历史峰值，随后在加息、强美元与杠杆平仓的合力下深度回撤。当前价格仍处近一年区间底部，市场正在重估“利率更高更久”的含义。</p>
+      </div>
+
+      <div class="trend-grid">
+        <div class="panel chart-card reveal">
+          <div class="chart-head">
+            <div>
+              <div class="chart-kicker">XAU/USD · 近 12 个月<strong>月末收盘价</strong></div>
+              <div class="chart-legend" aria-hidden="true">
+                <span class="legend-item"><i class="legend-line"></i>月末收盘</span>
+                <span class="legend-item"><i class="legend-wick"></i>月内极值</span>
+                <span class="legend-item"><i class="legend-current"></i>当前</span>
+              </div>
+            </div>
+            <div class="chart-live">
+              <span>LAST PRICE</span>
+              <strong id="chartLast">$3,646.49</strong>
+              <em id="chartChange">+1.16%</em>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chartWrap" tabindex="0" role="img" aria-label="近一年现货黄金月末收盘价走势图，从2025年12月到2026年12月">
+            <div class="chart-tooltip" id="chartTooltip" aria-hidden="true">
+              <div class="tt-date"></div>
+              <div class="tt-price"></div>
+              <div class="tt-change"></div>
+            </div>
+          </div>
+          <div class="chart-foot">
+            <span>月末收盘 + 月内峰谷标记；不同平台因交易时段与报价口径可能略有差异。</span>
+            <span>数据截至 2026-12-02</span>
+          </div>
+        </div>
+
+        <aside class="panel stats-card reveal" aria-label="近一年关键指标">
+          <div class="stat-main">
+            <div class="mini-label">12-MONTH RETURN</div>
+            <div class="stat-big" id="yearReturn">−16.0%</div>
+            <p>从 2025 年末的 4,338.65 美元，到今天的实时价格。</p>
+          </div>
+          <div class="stat-pair">
+            <div><span>距历史峰值</span><strong id="peakDrawdown">−34.9%</strong><small>峰值 5,598.75</small></div>
+            <div><span>年化波动率</span><strong>27.4%</strong><small>按月末收益计算</small></div>
+          </div>
+          <div class="position-card">
+            <div class="position-head"><span>近一年区间位置</span><b id="rangePercent">10% 分位</b></div>
+            <div class="position-track" aria-hidden="true"><i id="rangeMarker" style="--pos:10%"></i></div>
+            <div class="position-scale"><span>3,426</span><span>4,513</span><span>5,599</span></div>
+          </div>
+          <div class="extreme-list">
+            <div class="extreme-row"><span><i></i>52 周高点</span><strong>$5,598.75</strong></div>
+            <div class="extreme-row"><span><i></i>52 周低点</span><strong>$3,426.64</strong></div>
+            <div class="extreme-row"><span><i></i>最大回撤</span><strong>−38.8%</strong></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="event-rail reveal" aria-label="近一年关键事件">
+        <div class="event-item">
+          <div class="event-date">2025.12.31</div>
+          <h3>强势收官</h3>
+          <p>年末收于 4,338.65 美元，2025 全年涨幅约 65%。</p>
+        </div>
+        <div class="event-item">
+          <div class="event-date">2026.01.29</div>
+          <h3>历史峰值</h3>
+          <p>盘中最高 5,598.75 美元；次日单日跌超 12%。</p>
+        </div>
+        <div class="event-item">
+          <div class="event-date">2026.10.30</div>
+          <h3>涨幅回吐</h3>
+          <p>收于 3,875.19 美元，年内涨幅被完全抹去。</p>
+        </div>
+        <div class="event-item">
+          <div class="event-date">2026.11.25</div>
+          <h3>本轮低点</h3>
+          <p>盘中低见 3,426.64 美元，较峰值回撤近 39%。</p>
+        </div>
+        <div class="event-item">
+          <div class="event-date">2026.12.02</div>
+          <h3>弱数据反弹</h3>
+          <p>ADP 不及预期，金价一度回升至 3,660 美元上方。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRIVERS -->
+    <section id="drivers" class="container section" aria-labelledby="driversTitle">
+      <div class="section-heading reveal">
+        <div>
+          <div class="section-index">02 / MARKET DRIVERS</div>
+          <h2 class="section-title" id="driversTitle">决定金价的<em>六股力量</em></h2>
+        </div>
+        <p class="section-lead">短期的定价权在美联储与美元手里，中长期的地板则由央行购金、财政风险与货币信用重估构成。六项因素的权重与方向并不对称。</p>
+      </div>
+      <div class="drivers-intro reveal">
+        <span class="signal-badge"><i></i>短线偏空 · 中期有支撑</span>
+        <p><strong>关键矛盾：</strong>高实际利率压制估值的速度，快于央行购金托底的速度。金价要重新走强，需要看到加息见顶、美元回落或 ETF 资金持续回流中的至少两项。</p>
+      </div>
+      <div class="factors-grid">
+        <article class="factor-card reveal" data-num="01">
+          <div class="factor-top"><span class="factor-num">01 / RATES</span><span class="factor-signal bear">短线强利空</span></div>
+          <h3>美联储与实际利率</h3>
+          <p>12 月 FOMC 前市场定价加息概率接近 100%；10 月 PCE 同比 <b>3.8%</b>、核心 3.3%。10Y 美债约 5.05%，持有无息资产的机会成本处于高位。</p>
+          <div class="weight-row"><span class="weight-label">短线权重</span><div class="weight-track"><div class="weight-fill" style="--w:28%"></div></div><em>28%</em></div>
+          <div class="factor-foot"><span>中期</span><strong>加息见顶后才缓解</strong></div>
+        </article>
+        <article class="factor-card reveal" data-num="02">
+          <div class="factor-top"><span class="factor-num">02 / DOLLAR</span><span class="factor-signal bear">短线利空</span></div>
+          <h3>美元与避险资金</h3>
+          <p>美元指数约 <b>104.77</b>，处于 2025 年 3 月以来高位。强美元抬高非美买家成本，也强化“美元现金 + 高收益美债”的替代效应。</p>
+          <div class="weight-row"><span class="weight-label">短线权重</span><div class="weight-track"><div class="weight-fill" style="--w:18%"></div></div><em>18%</em></div>
+          <div class="factor-foot"><span>中期</span><strong>美元见顶则压力反转</strong></div>
+        </article>
+        <article class="factor-card reveal" data-num="03">
+          <div class="factor-top"><span class="factor-num">03 / CENTRAL BANKS</span><span class="factor-signal bull">长线强利多</span></div>
+          <h3>央行购金</h3>
+          <p>三季度全球央行净购金 <b>321 吨</b>，同比 +42%，为 2024 年四季度以来最高；前三季合计 675 吨。官方储备多元化仍是金价最稳定的结构性买盘。</p>
+          <div class="weight-row"><span class="weight-label">中期权重</span><div class="weight-track"><div class="weight-fill" style="--w:30%"></div></div><em>30%</em></div>
+          <div class="factor-foot"><span>中期</span><strong>价格敏感但不改趋势</strong></div>
+        </article>
+        <article class="factor-card reveal" data-num="04">
+          <div class="factor-top"><span class="factor-num">04 / ETF &amp; FLOWS</span><span class="factor-signal mixed">中性偏多</span></div>
+          <h3>ETF 与投资需求</h3>
+          <p>10 月末全球黄金 ETF 持仓 <b>4,275 吨</b>，创月末纪录；年初至今净流入约 410 亿美元、+246 吨。但北美 10 月净流出 5.12 亿美元，西方资金尚未完全回归。</p>
+          <div class="weight-row"><span class="weight-label">短线权重</span><div class="weight-track"><div class="weight-fill" style="--w:14%"></div></div><em>14%</em></div>
+          <div class="factor-foot"><span>中期</span><strong>回流是反转的关键确认</strong></div>
+        </article>
+        <article class="factor-card reveal" data-num="05">
+          <div class="factor-top"><span class="factor-num">05 / FISCAL &amp; RISK</span><span class="factor-signal bull">长线利多</span></div>
+          <h3>财政与地缘风险</h3>
+          <p>美国 FY2026 赤字约 <b>2 万亿美元</b>，利息支出约 1.1 万亿美元；中东与贸易不确定性仍存。风险溢价支撑配置需求，但通常不是短线定价核心。</p>
+          <div class="weight-row"><span class="weight-label">中期权重</span><div class="weight-track"><div class="weight-fill" style="--w:10%"></div></div><em>10%</em></div>
+          <div class="factor-foot"><span>中期</span><strong>提供底部，不提供斜率</strong></div>
+        </article>
+        <article class="factor-card reveal" data-num="06">
+          <div class="factor-top"><span class="factor-num">06 / JEWELLERY</span><span class="factor-signal bear">短线利空</span></div>
+          <h3>实物消费</h3>
+          <p>高金价明显压制金饰消费，世界黄金协会预计 2026 年金饰需求同比走弱；中国四季度有季节性改善。实物需求对国内升水有支撑，但弹性有限。</p>
+          <div class="weight-row"><span class="weight-label">短线权重</span><div class="weight-track"><div class="weight-fill" style="--w:8%"></div></div><em>8%</em></div>
+          <div class="factor-foot"><span>中期</span><strong>关注中国与印度旺季</strong></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FORECAST -->
+    <section id="forecast" class="container section" aria-labelledby="forecastTitle">
+      <div class="section-heading reveal">
+        <div>
+          <div class="section-index">03 / INSTITUTIONAL FORECASTS</div>
+          <h2 class="section-title" id="forecastTitle">华尔街看向<em>哪里</em></h2>
+        </div>
+        <p class="section-lead">机构不是在预测一条直线，而是在押注三种条件：加息何时见顶、央行购金能否延续、ETF 资金是否回流。短期目标分歧较小，远期目标差距接近 1,400 美元。</p>
+      </div>
+
+      <div class="forecast-grid">
+        <div class="panel forecast-panel reveal">
+          <div class="forecast-head">
+            <div>
+              <h3>目标价地图</h3>
+              <p>从近期目标到远期目标 · 美元/盎司</p>
+            </div>
+            <div class="forecast-legend" aria-hidden="true">
+              <span><i class="legend-dot"></i>0–12 个月</span>
+              <span><i class="legend-dot long"></i>2027 年及以后</span>
+            </div>
+          </div>
+          <div class="forecast-scroll" tabindex="0" aria-label="机构黄金目标价分布图，可横向滚动">
+            <div class="f-map">
+              <div class="f-names" id="forecastNames"></div>
+              <div class="f-area" id="forecastArea">
+                <div class="f-axis" id="forecastAxis"></div>
+                <div class="f-gridlines" id="forecastGrid"></div>
+                <div class="f-current" id="forecastCurrent"><span id="forecastCurrentLabel">现价 3,646</span></div>
+                <div id="forecastRows"></div>
+              </div>
+            </div>
+          </div>
+          <div class="forecast-mobile" id="forecastMobile" aria-label="机构目标价列表"></div>
+          <div class="forecast-footnote">目标价为机构研究观点，发布时间集中在 2026 年 11 月；部分机构已多次调整，实际预测以最新研报为准。</div>
+        </div>
+
+        <aside class="panel forecast-aside reveal" aria-label="机构预测共识与分歧">
+          <div class="forecast-aside-block">
+            <div class="mini-label">SHORT TERM</div>
+            <strong>4,300–4,600</strong>
+            <p>花旗 0–3 个月看 <b>4,500</b>，瑞银 6 月看 <b>4,600</b>，中金 2027 年中枢约 <b>4,300</b>。路径取决于 12 月加息落地后的政策措辞。</p>
+          </div>
+          <div class="forecast-aside-block">
+            <div class="mini-label">LONG TERM</div>
+            <strong>4,650–5,250</strong>
+            <p>主流 2027 年底目标集中于此；高盛把 <b>5,600</b> 放到 2028 年，是当前最激进的远期锚。</p>
+          </div>
+          <div class="forecast-aside-block">
+            <div class="mini-label">BIGGEST DIVERGENCE</div>
+            <strong>≈1,400</strong>
+            <p>世界银行 2027 年底看 <b>4,250</b>，高盛 2028 年看 <b>5,600</b>。价差背后是降息路径、油价与央行购金假设的差异。<span class="risk">若继续加息，3,500 是多家机构提及的下行参考。</span></p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="scenario-grid">
+        <article class="scenario-card pressure reveal">
+          <div class="scenario-head"><span>BEAR / 承压</span><em>机构低位目标</em></div>
+          <h3>3,400–3,600</h3>
+          <p>美联储继续加息、美元突破 105、ETF 资金重新流出；黄金跌破 3,500 后寻找新的实物买盘支撑。</p>
+          <div class="scenario-triggers"><span>加息不止</span><span>DXY &gt; 105</span><span>ETF 净流出</span></div>
+        </article>
+        <article class="scenario-card base reveal">
+          <div class="scenario-head"><span>BASE / 修复</span><em>主流机构区间</em></div>
+          <h3>4,250–4,650</h3>
+          <p>12 月加息落地后进入观察期，央行购金维持高位，金价在 3,500–3,700 筑底，随后随降息预期回升。</p>
+          <div class="scenario-triggers"><span>加息见顶</span><span>央行年购金 1,000t</span><span>美元回落</span></div>
+        </article>
+        <article class="scenario-card up reveal">
+          <div class="scenario-head"><span>BULL / 加速</span><em>机构高位目标</em></div>
+          <h3>5,000–5,600</h3>
+          <p>降息周期提前、美元走弱、ETF 与投机资金同步回流；若叠加财政或地缘冲击，金价有望重新挑战历史峰值。</p>
+          <div class="scenario-triggers"><span>提前降息</span><span>ETF 强流入</span><span>风险事件</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="news" class="container section" aria-labelledby="newsTitle">
+      <div class="section-heading reveal">
+        <div>
+          <div class="section-index">04 / MARKET DESK</div>
+          <h2 class="section-title" id="newsTitle">市场的<em>新变量</em></h2>
+        </div>
+        <p class="section-lead">从央行的吨数，到 ETF 的美元流向，再到华盛顿的利率投票——黄金的下一段方向，藏在这些相互拉扯的细节里。</p>
+      </div>
+      <div class="news-grid">
+        <article class="panel news-feature reveal">
+          <div class="feature-tag"><i></i>STRUCTURAL DEMAND · 央行与ETF</div>
+          <h3>央行的买盘，正在为金价画一条<em>更硬的底线</em></h3>
+          <p>三季度央行净购金 321 吨，同比 +42%；同期 ETF 持仓升至 4,256 吨的历史高位。官方买盘与西方资金若在 2027 年同步，可能成为金价修复最关键的燃料。</p>
+          <div class="cbars" aria-label="2026年央行季度购金量：一季度57吨，二季度288.9吨，三季度321吨">
+            <div class="cbar"><span>Q1</span><div class="cbar-track"><i style="--w:18%"></i></div><b>57t</b></div>
+            <div class="cbar"><span>Q2</span><div class="cbar-track"><i style="--w:90%"></i></div><b>288.9t</b></div>
+            <div class="cbar"><span>Q3</span><div class="cbar-track"><i style="--w:100%"></i></div><b>321t</b></div>
+          </div>
+          <div class="feature-foot">
+            <span>世界黄金协会 · 2026 三季度<br>Q1 数据为此前下修后的口径</span>
+            <a class="source-link" href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/outlook" target="_blank" rel="noopener noreferrer">WGC 报告 ↗</a>
+          </div>
+        </article>
+
+        <div class="panel news-list reveal" aria-label="最新市场动态">
+          <a class="news-item" href="https://finance.sina.cn/2026-12-02/detail-inkauhkx2485707.d.html" target="_blank" rel="noopener noreferrer">
+            <div class="news-date"><b>12.02</b>2026</div>
+            <div>
+              <div class="news-meta"><span class="news-tag">行情</span><span class="mini-label">MARKET</span></div>
+              <h4>弱 ADP 点燃反弹：现货黄金一度涨 1.6%</h4>
+              <p>美国 11 月 ADP 新增 7.6 万人，低于预期的 8 万人；金价接连突破 3,650、3,660 美元。</p>
+            </div>
+            <span class="news-arrow">↗</span>
+          </a>
+          <a class="news-item" href="https://www.163.com/dy/article/LCUC82KH05567I2C.html" target="_blank" rel="noopener noreferrer">
+            <div class="news-date"><b>11.29</b>2026</div>
+            <div>
+              <div class="news-meta"><span class="news-tag green">资金</span><span class="mini-label">FLOWS</span></div>
+              <h4>金价终结三周连跌，华尔街开始看 2027</h4>
+              <p>现货金周五收涨 2.4% 至 3,654.15 美元；机构认为下跌更像仓位调整，而非逻辑反转。</p>
+            </div>
+            <span class="news-arrow">↗</span>
+          </a>
+          <a class="news-item" href="https://finance.jrj.com.cn/2026/11/28130959311402.shtml" target="_blank" rel="noopener noreferrer">
+            <div class="news-date"><b>11.28</b>2026</div>
+            <div>
+              <div class="news-meta"><span class="news-tag">机构</span><span class="mini-label">FORECAST</span></div>
+              <h4>高盛再降目标价：2027 年底 4,650 美元</h4>
+              <p>预计 2027 年末才降息；2028 年末看 5,600 美元以上，央行月均购金 60 吨是核心支撑。</p>
+            </div>
+            <span class="news-arrow">↗</span>
+          </a>
+          <a class="news-item" href="https://m.10jqka.com.cn/20261126/c682235907.shtml" target="_blank" rel="noopener noreferrer">
+            <div class="news-date"><b>11.26</b>2026</div>
+            <div>
+              <div class="news-meta"><span class="news-tag blue">分歧</span><span class="mini-label">DIVERGENCE</span></div>
+              <h4>2027 预测拉锯：4,250 到 5,250 美元</h4>
+              <p>世界银行与中金更保守，摩根士丹利与瑞银更乐观；实际利率与央行购金是分歧核心。</p>
+            </div>
+            <span class="news-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="watch-grid">
+        <article class="panel watch-card reveal" id="alertCard">
+          <div class="watch-head">
+            <div>
+              <div class="mini-label">PRICE ALERT</div>
+              <h3>让页面替你盯盘</h3>
+              <p>设置上下限，当前价格触发时会在页面内提醒。仅在本次页面打开期间有效，不会上传任何数据。</p>
+            </div>
+          </div>
+          <form class="alert-form" id="alertForm">
+            <div class="input-wrap">
+              <label for="alertHigh">上限提醒</label>
+              <div class="input-shell"><span>$</span><input id="alertHigh" type="number" step="0.1" inputmode="decimal" placeholder="3,800" aria-label="上限提醒价格"></div>
+            </div>
+            <div class="input-wrap">
+              <label for="alertLow">下限提醒</label>
+              <div class="input-shell"><span>$</span><input id="alertLow" type="number" step="0.1" inputmode="decimal" placeholder="3,500" aria-label="下限提醒价格"></div>
+            </div>
+            <button class="btn-gold" type="submit">启用提醒</button>
+            <button class="btn-ghost" type="button" id="clearAlert">清除</button>
+          </form>
+          <div class="alert-status" id="alertStatus"><i></i><span>未设置提醒。输入一个高于现价的上限，或低于现价的下限。</span></div>
+          <div class="alert-banner" id="alertBanner" role="status"></div>
+        </article>
+
+        <article class="panel watch-card reveal">
+          <div class="watch-head">
+            <div>
+              <div class="mini-label">NEXT CATALYSTS</div>
+              <h3>未来两周</h3>
+              <p>短期金价的方向，大概率由这三件事决定。</p>
+            </div>
+          </div>
+          <ol class="event-list">
+            <li class="event-row">
+              <div class="event-time">12 / 04</div>
+              <div><h4>美国 11 月非农就业</h4><p>就业强弱决定市场是否继续押注加息；弱数据通常利多黄金。</p></div>
+            </li>
+            <li class="event-row">
+              <div class="event-time">12 / 08–09</div>
+              <div><h4>FOMC 议息会议</h4><p>市场定价加息概率接近 100%；关注点在于声明是否暗示“最后一次加息”。</p></div>
+            </li>
+            <li class="event-row">
+              <div class="event-time">持续</div>
+              <div><h4>美元与 10Y 美债</h4><p>观察 DXY 105 与 10Y 5.0% 两个心理关口；突破会继续压制金价。</p></div>
+            </li>
+          </ol>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark">Au</span>
+          <b>黄金观测台</b>
+        </div>
+        <p class="footer-copy">一个面向中文读者的黄金市场动态看板：实时价格、近一年走势、关键驱动因素、机构目标价与事件日历。所有机构预测均为其研究观点，不代表本页立场。</p>
+        <div class="footer-meta">
+          <span>BUILD · 2026-12-02</span>
+          <span>QUOTE · XAU/USD</span>
+          <span>REFRESH · 60s</span>
+        </div>
+      </div>
+      <div class="sources">
+        <h4>DATA SOURCES &amp; REFERENCES</h4>
+        <div class="sources-grid">
+          <a href="https://gold-api.com/" target="_blank" rel="noopener noreferrer">Gold API · 实时金价</a>
+          <a href="https://www.exchangerate-api.com/" target="_blank" rel="noopener noreferrer">ExchangeRate-API · 汇率</a>
+          <a href="https://metalapi.com/zh/symbols/XAU/history/2026" target="_blank" rel="noopener noreferrer">MetalAPI · 2026 月度数据</a>
+          <a href="https://goldprice.org/gold-price-today/2025-12-31" target="_blank" rel="noopener noreferrer">GoldPrice · 2025 年末价格</a>
+          <a href="https://www.gold.org/goldhub/data/global-gold-backed-etf-holdings-and-flows" target="_blank" rel="noopener noreferrer">WGC · 黄金 ETF 流向</a>
+          <a href="https://finance.jrj.com.cn/2026/11/28130959311402.shtml" target="_blank" rel="noopener noreferrer">金融界 · 七大投行预测</a>
+          <a href="https://m.10jqka.com.cn/20261126/c682235907.shtml" target="_blank" rel="noopener noreferrer">同花顺 · 2027 机构展望</a>
+          <a href="https://news.sina.cn/bignews/insight/2026-11-26/detail-inkaaiff3679261.d.html" target="_blank" rel="noopener noreferrer">新浪财经 · 目标价分歧</a>
+        </div>
+        <p class="disclaimer">数据口径提示：实时价来自公开行情接口，可能存在数秒至数分钟延迟；历史月线为月末收盘价，峰谷为媒体披露的盘中极值；不同平台报价因交易时段、现货/期货及数据源不同而存在差异。本页内容仅供信息参考，不构成任何投资、购金或交易建议。市场有风险，决策需独立判断。</p>
+      </div>
+    </div>
+  </footer>
+</div>
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const CONFIG = {
+    refreshSeconds: 60,
+    endpoints: {
+      gold: "https://api.gold-api.com/price/XAU",
+      silver: "https://api.gold-api.com/price/XAG",
+      fx: "https://open.er-api.com/v6/latest/USD"
+    }
+  };
+
+  const FALLBACK = {
+    price: 3646.49,
+    prevClose: 3604.79,
+    fx: 6.677358,
+    silver: 44.2345
+  };
+
+  const HISTORY = [
+    { label: "25/12", close: 4338.65 },
+    { label: "26/01", close: 4745.10 },
+    { label: "26/02", close: 5247.90 },
+    { label: "26/03", close: 4647.60 },
+    { label: "26/04", close: 4629.60 },
+    { label: "26/05", close: 4593.00 },
+    { label: "26/06", close: 4038.50 },
+    { label: "26/07", close: 4107.00 },
+    { label: "26/08", close: 4481.50 },
+    { label: "26/09", close: 4186.70 },
+    { label: "26/10", close: 3876.73 },
+    { label: "26/11", close: 3619.98 },
+    { label: "26/12", close: 3646.49 }
+  ];
+
+  const LIMITS = {
+    high: 5598.75,
+    low: 3426.64,
+    peakDate: "2026-01-29",
+    lowDate: "2026-11-25"
+  };
+
+  const FORECASTS = [
+    { name: "花旗", note: "0–3 / 6–12个月", start: 4500, end: 5000, dots: [{v:4500,solid:false},{v:5000,solid:true}], tone: "short" },
+    { name: "瑞银", note: "2027/3 → 2027/Q4", start: 4200, end: 5000, dots: [{v:4200,solid:false},{v:4600,solid:false},{v:5000,solid:true}], tone: "long" },
+    { name: "高盛", note: "2027 → 2028", start: 4650, end: 5600, dots: [{v:4650,solid:false},{v:5600,solid:true}], tone: "long" },
+    { name: "摩根士丹利", note: "2027 / Q4", start: 5250, end: 5250, dots: [{v:5250,solid:true}], tone: "long" },
+    { name: "摩根大通", note: "2027 年底", start: 4600, end: 4600, dots: [{v:4600,solid:true}], tone: "long" },
+    { name: "世界银行", note: "2027 年底", start: 4250, end: 4250, dots: [{v:4250,solid:true}], tone: "long" },
+    { name: "中金", note: "2027 中枢", start: 4300, end: 4300, dots: [{v:4300,solid:true}], tone: "long" }
+  ];
+
+  const state = {
+    price: FALLBACK.price,
+    prevClose: FALLBACK.prevClose,
+    fx: FALLBACK.fx,
+    silver: FALLBACK.silver,
+    live: false,
+    fetching: false,
+    countdown: CONFIG.refreshSeconds,
+    chartRendered: false,
+    chartWidth: 0,
+    chartHeight: 0,
+    activeIndex: -1,
+    alert: { high: null, low: null, triggered: false },
+    toastId: 0
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const fmtUsd = (n, decimals = 2) => "$" + Number(n).toLocaleString("en-US", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals
+  });
+  const fmtNum = (n, decimals = 2) => Number(n).toLocaleString("en-US", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals
+  });
+  const fmtCny = (n, decimals = 0) => "¥" + Number(n).toLocaleString("zh-CN", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals
+  });
+  const signed = (n, decimals = 2) => (n >= 0 ? "+" : "−") + Math.abs(n).toFixed(decimals);
+
+  function debounce(fn, wait = 120) {
+    let timer;
+    return (...args) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn(...args), wait);
+    };
+  }
+
+  async function fetchJSON(url, timeout = 9000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeout);
+    try {
+      const response = await fetch(url, {
+        cache: "no-store",
+        signal: controller.signal,
+        headers: { "Accept": "application/json" }
+      });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return await response.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function formatShanghaiTime(input) {
+    const date = input ? new Date(input) : new Date();
+    if (Number.isNaN(date.getTime())) return "--:--:--";
+    return new Intl.DateTimeFormat("zh-CN", {
+      timeZone: "Asia/Shanghai",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false
+    }).format(date);
+  }
+
+  function updateClock() {
+    const now = new Date();
+    const time = new Intl.DateTimeFormat("zh-CN", {
+      timeZone: "Asia/Shanghai",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false
+    }).format(now);
+    $("headerTime").textContent = time;
+  }
+
+  function setDirectionClass(el, value) {
+    el.classList.remove("negative", "flat");
+    if (value < 0) el.classList.add("negative");
+    if (Math.abs(value) < 0.0001) el.classList.add("flat");
+  }
+
+  function animatePrice(from, to) {
+    const el = $("spotPrice");
+    if (!el) return;
+    const start = performance.now();
+    const duration = 480;
+    const decimals = 2;
+    function frame(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const value = from + (to - from) * eased;
+      el.textContent = fmtNum(value, decimals);
+      if (p < 1) requestAnimationFrame(frame);
+      else el.textContent = fmtNum(to, decimals);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function flashPrice(direction) {
+    const line = $("priceLine");
+    if (!line) return;
+    line.classList.remove("flash-up", "flash-down");
+    void line.offsetWidth;
+    line.classList.add(direction >= 0 ? "flash-up" : "flash-down");
+    setTimeout(() => line.classList.remove("flash-up", "flash-down"), 950);
+  }
+
+  function updateMarketUI(oldPrice = null) {
+    const price = state.price;
+    const change = price - state.prevClose;
+    const pct = state.prevClose ? change / state.prevClose * 100 : 0;
+    const cnyOunce = price * state.fx;
+    const cnyGram = cnyOunce / 31.1034768;
+    const ratio = state.silver > 0 ? price / state.silver : null;
+
+    if (oldPrice !== null && Math.abs(price - oldPrice) > 0.005) {
+      animatePrice(oldPrice, price);
+      flashPrice(price - oldPrice);
+    } else {
+      $("spotPrice").textContent = fmtNum(price, 2);
+    }
+
+    $("changePill").textContent = `${change >= 0 ? "↑" : "↓"} ${signed(pct, 2)}%`;
+    $("changePill").className = "change-pill" + (change < 0 ? " negative" : Math.abs(pct) < 0.0001 ? " flat" : "");
+    $("changeAbs").textContent = signed(change, 2);
+    $("prevClose").textContent = fmtNum(state.prevClose, 2);
+    $("cnyGram").textContent = "¥" + cnyGram.toLocaleString("zh-CN", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " / g";
+    $("cnyOunce").textContent = fmtCny(cnyOunce, 0);
+    $("goldSilver").textContent = ratio ? ratio.toFixed(1) : "—";
+    $("tapePrice").textContent = fmtNum(price, 2);
+    $("tapeChange").textContent = `${signed(pct, 2)}%`;
+    $("tapeChange").className = change >= 0 ? "up" : "down";
+    $("tapeFx").textContent = state.fx.toFixed(4);
+    $("updatedTime").textContent = state.live ? formatShanghaiTime(state.quoteTime) : formatShanghaiTime(new Date());
+    $("chartLast").textContent = fmtUsd(price);
+    $("chartChange").textContent = `${signed(pct, 2)}%`;
+    $("chartChange").className = change >= 0 ? "" : "negative";
+
+    const yearReturn = (price / HISTORY[0].close - 1) * 100;
+    const peakDD = (price / LIMITS.high - 1) * 100;
+    const rangePct = Math.max(0, Math.min(100, (price - LIMITS.low) / (LIMITS.high - LIMITS.low) * 100));
+    $("yearReturn").textContent = signed(yearReturn, 1).replace("-", "−") + "%";
+    $("yearReturn").className = "stat-big" + (yearReturn >= 0 ? " up" : "");
+    $("peakDrawdown").textContent = signed(peakDD, 1).replace("-", "−") + "%";
+    $("rangePercent").textContent = Math.round(rangePct) + "% 分位";
+    $("rangeMarker").style.setProperty("--pos", rangePct.toFixed(1) + "%");
+
+    $("forecastCurrentLabel").textContent = "现价 " + Math.round(price).toLocaleString("en-US");
+    document.documentElement.style.setProperty("--current-price", String(price));
+    updateForecastCurrent(price);
+    updateHistoryPrice(price);
+    checkAlert(price);
+    document.title = `$${fmtNum(price, 2)} · 黄金观测台`;
+  }
+
+  function updateHistoryPrice(price) {
+    HISTORY[HISTORY.length - 1].close = price;
+    if (state.chartRendered) renderChart();
+  }
+
+  function setLiveStatus(ok, manual = false) {
+    state.live = ok;
+    const dot = $("liveDot");
+    const headerDot = $("headerStatus");
+    dot.classList.toggle("warn", !ok);
+    dot.classList.toggle("off", false);
+    headerDot.classList.toggle("warn", !ok);
+    $("liveText").textContent = ok ? "实时接口 · 已连接" : "接口暂不可用 · 展示快照";
+    if (!ok && manual) showToast("实时接口暂时不可用，已保留页面内最新快照。", "gold");
+  }
+
+  async function refreshMarket(manual = false) {
+    if (state.fetching) return;
+    state.fetching = true;
+    const button = $("refreshBtn");
+    button.disabled = true;
+    button.classList.add("loading");
+    button.querySelector("svg")?.setAttribute("aria-hidden", "true");
+
+    const [goldRes, fxRes, silverRes] = await Promise.allSettled([
+      fetchJSON(CONFIG.endpoints.gold),
+      fetchJSON(CONFIG.endpoints.fx),
+      fetchJSON(CONFIG.endpoints.silver)
+    ]);
+
+    const oldPrice = state.price;
+    let gotGold = false;
+    let gotFx = false;
+    let gotSilver = false;
+
+    if (goldRes.status === "fulfilled" && goldRes.value && Number.isFinite(Number(goldRes.value.price))) {
+      const data = goldRes.value;
+      state.price = Number(data.price);
+      state.quoteTime = data.updatedAt || new Date().toISOString();
+      gotGold = true;
+    }
+    if (fxRes.status === "fulfilled" && fxRes.value?.rates?.CNY) {
+      state.fx = Number(fxRes.value.rates.CNY);
+      gotFx = true;
+    }
+    if (silverRes.status === "fulfilled" && silverRes.value && Number.isFinite(Number(silverRes.value.price))) {
+      state.silver = Number(silverRes.value.price);
+      gotSilver = true;
+    }
+
+    setLiveStatus(gotGold);
+    updateMarketUI(gotGold ? oldPrice : null);
+    state.countdown = CONFIG.refreshSeconds;
+    $("countdown").textContent = state.countdown + "s";
+
+    if (manual) {
+      if (gotGold) {
+        showToast(`行情已刷新 · ${fmtUsd(state.price)}`, "gold");
+      } else {
+        showToast("刷新失败：实时行情接口尚未返回数据。", "gold");
+      }
+    }
+
+    if (gotGold && oldPrice !== null) {
+      $("liveText").textContent = gotFx ? "实时接口 · 已连接" : "实时金价 · 汇率快照";
+    }
+
+    state.fetching = false;
+    button.disabled = false;
+    button.classList.remove("loading");
+  }
+
+  function showToast(message, tone = "") {
+    const wrap = $("toastWrap");
+    const toast = document.createElement("div");
+    toast.className = "toast " + tone;
+    toast.innerHTML = message;
+    wrap.appendChild(toast);
+    const id = ++state.toastId;
+    setTimeout(() => {
+      if (toast.isConnected) {
+        toast.classList.add("out");
+        setTimeout(() => toast.remove(), 280);
+      }
+    }, 4200);
+    return id;
+  }
+
+  /* ---------- chart ---------- */
+  function renderChart() {
+    const wrap = $("chartWrap");
+    if (!wrap) return;
+    const width = Math.max(280, Math.floor(wrap.clientWidth || 720));
+    const height = width < 560 ? 286 : 348;
+    state.chartWidth = width;
+    state.chartHeight = height;
+    state.chartRendered = true;
+
+    const isSmall = width < 560;
+    const margin = {
+      top: isSmall ? 38 : 44,
+      right: isSmall ? 13 : 22,
+      bottom: isSmall ? 30 : 34,
+      left: isSmall ? 41 : 52
+    };
+    const innerW = width - margin.left - margin.right;
+    const innerH = height - margin.top - margin.bottom;
+    const values = HISTORY.map(d => d.close);
+    const yMin = 3300;
+    const yMax = 5800;
+    const yTicks = [3500, 4000, 4500, 5000, 5500];
+    const n = HISTORY.length;
+    const x = (i) => margin.left + (i / (n - 1)) * innerW;
+    const y = (v) => margin.top + (yMax - v) / (yMax - yMin) * innerH;
+
+    const linePath = HISTORY.map((d, i) => `${i === 0 ? "M" : "L"} ${x(i).toFixed(2)} ${y(d.close).toFixed(2)}`).join(" ");
+    const areaPath = `${linePath} L ${x(n - 1).toFixed(2)} ${(margin.top + innerH).toFixed(2)} L ${x(0).toFixed(2)} ${(margin.top + innerH).toFixed(2)} Z`;
+
+    const defs = `
+      <defs>
+        <linearGradient id="areaGold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d6af67" stop-opacity=".24"/>
+          <stop offset="58%" stop-color="#d6af67" stop-opacity=".075"/>
+          <stop offset="100%" stop-color="#d6af67" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="lineGold" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#8e682d"/>
+          <stop offset="28%" stop-color="#d6af67"/>
+          <stop offset="72%" stop-color="#f1d391"/>
+          <stop offset="100%" stop-color="#d6af67"/>
+        </linearGradient>
+        <filter id="glowGold" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+    `;
+
+    const grid = yTicks.map(v => {
+      const yy = y(v);
+      return `
+        <line x1="${margin.left}" y1="${yy.toFixed(1)}" x2="${width - margin.right}" y2="${yy.toFixed(1)}" stroke="rgba(240,233,219,.055)" stroke-width="1"/>
+        <text x="${margin.left - 8}" y="${(yy + 3).toFixed(1)}" fill="#646962" font-family="SFMono-Regular,Menlo,monospace" font-size="${isSmall ? 7.5 : 8.5}" text-anchor="end">${(v/1000).toFixed(1)}k</text>
+      `;
+    }).join("");
+
+    const labelEvery = isSmall ? 2 : 1;
+    const xLabels = HISTORY.map((d, i) => {
+      if (i !== n - 1 && i % labelEvery !== 0) return "";
+      const xx = x(i);
+      return `<text x="${xx.toFixed(1)}" y="${height - 8}" fill="#5d625c" font-family="SFMono-Regular,Menlo,monospace" font-size="${isSmall ? 7 : 8}" text-anchor="middle">${d.label}</text>`;
+    }).join("");
+
+    const points = HISTORY.map((d, i) => `
+      <circle cx="${x(i).toFixed(1)}" cy="${y(d.close).toFixed(1)}" r="${i === n - 1 ? 3.6 : 2.1}" fill="${i === n - 1 ? "#f1d391" : "#0f1113"}" stroke="${i === n - 1 ? "#f1d391" : "#d6af67"}" stroke-width="1.4"/>
+    `).join("");
+
+    const peakX = x(1);
+    const peakCloseY = y(HISTORY[1].close);
+    const peakY = y(LIMITS.high);
+    const lowX = x(11);
+    const lowCloseY = y(HISTORY[11].close);
+    const lowY = y(LIMITS.low);
+    const lastX = x(n - 1);
+    const lastY = y(HISTORY[n - 1].close);
+
+    const annotations = `
+      <line x1="${peakX}" y1="${peakCloseY}" x2="${peakX}" y2="${peakY}" stroke="#d6af67" stroke-width="1" stroke-dasharray="2 3" opacity=".7"/>
+      <circle cx="${peakX}" cy="${peakY}" r="3.2" fill="#d6af67"/>
+      <text x="${peakX + 7}" y="${peakY - 5}" fill="#d6af67" font-family="SFMono-Regular,Menlo,monospace" font-size="${isSmall ? 7.5 : 8.5}">5,598.75 · 峰值</text>
+      <line x1="${lowX}" y1="${lowCloseY}" x2="${lowX}" y2="${lowY}" stroke="#8da9b8" stroke-width="1" stroke-dasharray="2 3" opacity=".65"/>
+      <circle cx="${lowX}" cy="${lowY}" r="3.2" fill="#8da9b8"/>
+      <text x="${lowX - 7}" y="${lowY + 16}" fill="#8da9b8" font-family="SFMono-Regular,Menlo,monospace" font-size="${isSmall ? 7.5 : 8.5}" text-anchor="end">3,426.64 · 低点</text>
+      <circle cx="${lastX}" cy="${lastY}" r="8" fill="rgba(241,211,145,.09)" stroke="rgba(241,211,145,.16)" stroke-width="1"/>
+      <circle cx="${lastX}" cy="${lastY}" r="4" fill="#f1d391"/>
+    `;
+
+    wrap.querySelectorAll("svg").forEach(s => s.remove());
+    wrap.insertAdjacentHTML("afterbegin", `
+      <svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="presentation" focusable="false">
+        ${defs}
+        ${grid}
+        <path d="${areaPath}" fill="url(#areaGold)"/>
+        <path d="${linePath}" fill="none" stroke="url(#lineGold)" stroke-width="${isSmall ? 1.7 : 2}" stroke-linejoin="round" stroke-linecap="round" filter="url(#glowGold)"/>
+        ${points}
+        ${annotations}
+        ${xLabels}
+        <line class="hover-line" x1="0" y1="${margin.top}" x2="0" y2="${margin.top + innerH}" stroke="rgba(240,233,219,.3)" stroke-width="1" stroke-dasharray="2 3" opacity="0"/>
+        <circle class="hover-dot" cx="0" cy="0" r="4" fill="#f1d391" stroke="#0f1113" stroke-width="2" opacity="0"/>
+        <rect class="chart-hit" x="${margin.left}" y="${margin.top}" width="${innerW}" height="${innerH}" fill="transparent" style="cursor:crosshair"/>
+      </svg>
+    `);
+
+    const svg = wrap.querySelector("svg");
+    const hit = svg.querySelector(".chart-hit");
+    const hoverLine = svg.querySelector(".hover-line");
+    const hoverDot = svg.querySelector(".hover-dot");
+    const tooltip = $("chartTooltip");
+
+    function nearestIndex(clientX) {
+      const rect = svg.getBoundingClientRect();
+      const scale = width / rect.width;
+      const localX = (clientX - rect.left) * scale;
+      const ratio = (localX - margin.left) / innerW;
+      return Math.max(0, Math.min(n - 1, Math.round(ratio * (n - 1))));
+    }
+
+    function showAt(clientX) {
+      const idx = nearestIndex(clientX);
+      const d = HISTORY[idx];
+      const xx = x(idx);
+      const yy = y(d.close);
+      hoverLine.setAttribute("x1", xx);
+      hoverLine.setAttribute("x2", xx);
+      hoverLine.setAttribute("opacity", "1");
+      hoverDot.setAttribute("cx", xx);
+      hoverDot.setAttribute("cy", yy);
+      hoverDot.setAttribute("opacity", "1");
+      const monthIndex = idx === 0 ? 11 : idx;
+      const prev = idx === 0 ? null : HISTORY[idx - 1].close;
+      const delta = prev ? (d.close / prev - 1) * 100 : null;
+      tooltip.querySelector(".tt-date").textContent = d.label.replace("25/12", "2025年12月").replace("26/", "2026年") + (idx === n - 1 ? " · 实时" : " · 月末");
+      tooltip.querySelector(".tt-price").textContent = fmtUsd(d.close);
+      tooltip.querySelector(".tt-change").textContent = delta === null ? "起点价格" : `${delta >= 0 ? "↑" : "↓"} ${signed(delta, 2)}% · 较上月`;
+      const rect = wrap.getBoundingClientRect();
+      const svgRect = svg.getBoundingClientRect();
+      const px = (svgRect.left - rect.left) + xx * (svgRect.width / width);
+      const py = (svgRect.top - rect.top) + yy * (svgRect.height / height);
+      const tw = 126;
+      const left = px + 12 + tw > rect.width ? px - tw - 12 : px + 12;
+      tooltip.style.left = Math.max(4, left) + "px";
+      tooltip.style.top = Math.max(4, py - 50) + "px";
+      tooltip.classList.add("show");
+    }
+
+    hit.addEventListener("pointermove", (e) => showAt(e.clientX));
+    hit.addEventListener("pointerdown", (e) => showAt(e.clientX));
+    hit.addEventListener("pointerleave", () => {
+      hoverLine.setAttribute("opacity", "0");
+      hoverDot.setAttribute("opacity", "0");
+      tooltip.classList.remove("show");
+    });
+    svg.addEventListener("focus", () => {});
+    wrap.onkeydown = (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        state.activeIndex = state.activeIndex < 0 ? (e.key === "ArrowRight" ? 0 : n - 1) : Math.max(0, Math.min(n - 1, state.activeIndex + (e.key === "ArrowRight" ? 1 : -1)));
+        const rect = svg.getBoundingClientRect();
+        const clientX = rect.left + (x(state.activeIndex) / width) * rect.width;
+        showAt(clientX);
+      }
+    };
+  }
+
+  /* ---------- forecast ---------- */
+  function renderForecast() {
+    const min = 3500;
+    const max = 5800;
+    const ticks = [3500, 4000, 4500, 5000, 5500];
+    const pct = (v) => ((v - min) / (max - min)) * 100;
+    const names = $("forecastNames");
+    const axis = $("forecastAxis");
+    const grid = $("forecastGrid");
+    const rows = $("forecastRows");
+    if (!names || !axis || !grid || !rows) return;
+
+    names.innerHTML = `<div class="f-name" aria-hidden="true"></div>` + FORECASTS.map(f => `
+      <div class="f-name"><strong>${f.name}</strong><span>${f.note}</span></div>
+    `).join("");
+
+    axis.innerHTML = ticks.map(t => `<span style="left:${pct(t)}%">${t.toLocaleString("en-US")}</span>`).join("");
+    grid.innerHTML = ticks.map(t => `<div class="f-gridline" style="left:${pct(t)}%"></div>`).join("");
+
+    rows.innerHTML = FORECASTS.map(f => {
+      const start = pct(f.start);
+      const end = pct(f.end);
+      const barLeft = Math.min(start, end);
+      const barWidth = Math.max(0, Math.abs(end - start));
+      const dots = f.dots.map(d => `
+        <span class="f-dot ${f.tone === "long" ? "long" : ""} ${d.solid ? "solid" : ""}" style="left:${pct(d.v)}%" title="${f.name} ${f.note}: ${d.v.toLocaleString("en-US")} 美元">
+          <span>${d.v.toLocaleString("en-US")}</span>
+        </span>
+      `).join("");
+      const range = barWidth > 0.1 ? `<span class="f-range" style="left:${barLeft}%;width:${barWidth}%"></span>` : "";
+      return `<div class="f-row">${range}${dots}</div>`;
+    }).join("");
+
+    const mobile = $("forecastMobile");
+    if (mobile) {
+      mobile.innerHTML = `<div class="fm-now"><span>机构目标价 · 美元/盎司</span><b id="fmCurrent">现价 ${Math.round(state.price).toLocaleString("en-US")}</b></div>` + FORECASTS.map(f => {
+        const values = f.dots.map(d => `<b class="${f.tone === "short" ? "short" : ""}">${d.v.toLocaleString("en-US")}</b>`).join("<i>→</i>");
+        return `<div class="fm-row">
+          <div class="fm-name"><strong>${f.name}</strong><span>${f.note}</span></div>
+          <div class="fm-values">${values}</div>
+        </div>`;
+      }).join("");
+    }
+
+    updateForecastCurrent(state.price);
+  }
+
+  function updateForecastCurrent(price) {
+    const area = $("forecastArea");
+    if (!area) return;
+    const min = 3500;
+    const max = 5800;
+    const pos = Math.max(0, Math.min(100, (price - min) / (max - min) * 100));
+    $("forecastCurrent").style.left = pos.toFixed(2) + "%";
+    $("forecastCurrentLabel").textContent = "现价 " + Math.round(price).toLocaleString("en-US");
+    const mobileCurrent = $("fmCurrent");
+    if (mobileCurrent) mobileCurrent.textContent = "现价 " + Math.round(price).toLocaleString("en-US");
+  }
+
+  /* ---------- alerts ---------- */
+  function setAlertStatus(message, tone = "") {
+    const el = $("alertStatus");
+    el.className = "alert-status " + tone;
+    el.querySelector("span").textContent = message;
+    el.querySelector("i").style.background = "";
+  }
+
+  function checkAlert(price) {
+    const { high, low } = state.alert;
+    if (!high && !low) return;
+    const triggered = (high && price >= high) || (low && price <= low);
+    if (triggered && !state.alert.triggered) {
+      state.alert.triggered = true;
+      const direction = high && price >= high ? "上限" : "下限";
+      const level = high && price >= high ? high : low;
+      const message = `价格提醒：现货黄金已触及${direction} ${fmtUsd(level)}，当前 ${fmtUsd(price)}。`;
+      $("alertBanner").textContent = "提醒已触发 · " + message;
+      $("alertBanner").classList.add("show");
+      setAlertStatus(message, "triggered");
+      showToast("<b>价格提醒已触发</b><br>" + message, "gold");
+    }
+    if (!triggered && state.alert.triggered) {
+      state.alert.triggered = false;
+      $("alertBanner").classList.remove("show");
+      const { high: h, low: l } = state.alert;
+      setAlertStatus(`监控中 · 上限 ${h ? fmtUsd(h, 0) : "未设"} / 下限 ${l ? fmtUsd(l, 0) : "未设"}`, "armed");
+    }
+  }
+
+  function initAlerts() {
+    $("alertForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const high = parseFloat($("alertHigh").value);
+      const low = parseFloat($("alertLow").value);
+      const hasHigh = Number.isFinite(high);
+      const hasLow = Number.isFinite(low);
+      if (!hasHigh && !hasLow) {
+        showToast("请至少设置一个上限或下限提醒。", "gold");
+        return;
+      }
+      if (hasHigh && hasLow && high <= low) {
+        showToast("上限必须高于下限，请重新设置。", "gold");
+        return;
+      }
+      state.alert.high = hasHigh ? high : null;
+      state.alert.low = hasLow ? low : null;
+      state.alert.triggered = false;
+      $("alertBanner").classList.remove("show");
+      setAlertStatus(`监控中 · 上限 ${hasHigh ? fmtUsd(high, 0) : "未设"} / 下限 ${hasLow ? fmtUsd(low, 0) : "未设"}`, "armed");
+      showToast("价格提醒已启用，仅在本次页面打开期间有效。", "gold");
+      checkAlert(state.price);
+    });
+
+    $("clearAlert").addEventListener("click", () => {
+      state.alert = { high: null, low: null, triggered: false };
+      $("alertHigh").value = "";
+      $("alertLow").value = "";
+      $("alertBanner").classList.remove("show");
+      setAlertStatus("未设置提醒。输入一个高于现价的上限，或低于现价的下限。");
+    });
+  }
+
+  /* ---------- nav / UX ---------- */
+  function initNav() {
+    const links = [...document.querySelectorAll(".main-nav a")];
+    const sections = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const id = "#" + entry.target.id;
+        links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === id));
+      });
+    }, { rootMargin: "-30% 0px -55% 0px", threshold: 0 });
+    sections.forEach(s => observer.observe(s));
+
+    const header = $("siteHeader");
+    const progress = $("scrollProgress");
+    const onScroll = () => {
+      header.classList.toggle("scrolled", window.scrollY > 12);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  function initReveal() {
+    const items = [...document.querySelectorAll(".reveal")];
+    if (!("IntersectionObserver" in window)) {
+      items.forEach(el => el.classList.add("in"));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+    items.forEach(el => observer.observe(el));
+  }
+
+  function initRefresh() {
+    const button = $("refreshBtn");
+    button.addEventListener("click", () => refreshMarket(true));
+    setInterval(() => {
+      if (document.hidden || state.fetching) return;
+      state.countdown -= 1;
+      if (state.countdown <= 0) {
+        state.countdown = CONFIG.refreshSeconds;
+        refreshMarket(false);
+      }
+      $("countdown").textContent = state.countdown + "s";
+    }, 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        state.countdown = CONFIG.refreshSeconds;
+        $("countdown").textContent = state.countdown + "s";
+        refreshMarket(false);
+      }
+    });
+  }
+
+  function initResize() {
+    const target = $("chartWrap");
+    if (!target) return;
+    const rerender = debounce(() => {
+      if (Math.abs(target.clientWidth - state.chartWidth) > 12) {
+        renderChart();
+      }
+    }, 180);
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(rerender);
+      ro.observe(target);
+    } else {
+      window.addEventListener("resize", rerender);
+    }
+    window.addEventListener("orientationchange", () => setTimeout(renderChart, 300));
+  }
+
+  function init() {
+    renderForecast();
+    renderChart();
+    initNav();
+    initReveal();
+    initRefresh();
+    initAlerts();
+    initResize();
+    updateClock();
+    setInterval(updateClock, 1000);
+    updateMarketUI(null);
+    setLiveStatus(false);
+    refreshMarket(false);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
