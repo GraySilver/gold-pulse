@@ -571,6 +571,29 @@
   .event-row h4{font-size:10.5px;font-weight:500}
   .event-row p{margin-top:4px;font-size:8.5px;line-height:1.6;color:var(--muted-2)}
 
+  /* data sources & disclaimer */
+  .data-panel{overflow:hidden}
+  .data-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,.6fr)}
+  .source-register{padding:26px 28px 22px;border-right:1px solid var(--line)}
+  .data-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+  .data-head h3{font-size:11px;font-weight:500;letter-spacing:.03em}
+  .src-row{display:grid;grid-template-columns:1.05fr 1.55fr auto;gap:18px;align-items:start;padding:13px 0;border-top:1px solid var(--line)}
+  .data-head + .src-row{border-top:0}
+  .src-name{font-size:10.5px;color:var(--text);line-height:1.5}
+  .src-name span{display:block;margin-top:3px;font-family:var(--mono);font-size:7.5px;letter-spacing:.02em;color:var(--muted-2)}
+  .src-desc{font-size:9px;line-height:1.75;color:var(--muted)}
+  .src-desc a{color:var(--muted);text-decoration:underline;text-decoration-color:rgba(214,175,103,.28);text-underline-offset:2px;transition:color .2s ease}
+  .src-desc a:hover{color:var(--gold)}
+  .src-freq{font-family:var(--mono);font-size:7.5px;color:var(--gold);white-space:nowrap;border:1px solid rgba(214,175,103,.2);background:rgba(214,175,103,.05);padding:4px 7px;border-radius:999px}
+  .source-foot{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-family:var(--mono);font-size:7.2px;line-height:1.7;color:#60655f}
+  .disclaimer-panel{padding:26px 26px 22px;background:rgba(255,255,255,.012)}
+  .disclaimer-panel p{margin-top:10px;font-size:9px;line-height:1.8;color:var(--muted-2)}
+  .disclaimer-panel p strong{color:var(--text);font-weight:500}
+  .disclaimer-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+  .disclaimer-list li{position:relative;padding-left:12px;font-size:9px;line-height:1.75;color:var(--muted-2)}
+  .disclaimer-list li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.65}
+  .data-stamp{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:7.2px;line-height:1.8;color:#60655f}
+
   /* footer */
   .site-footer{margin-top:82px;border-top:1px solid var(--line);padding:38px 0 30px;position:relative;z-index:1}
   .footer-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px}
@@ -581,12 +604,12 @@
   .footer-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:17px;font-family:var(--mono);font-size:8px;color:var(--muted-2)}
   .footer-meta span{padding-right:14px;border-right:1px solid var(--line)}
   .footer-meta span:last-child{border:0;padding-right:0}
-  .sources h4{font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:var(--muted);font-weight:400;margin-bottom:12px;text-transform:uppercase}
-  .sources-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 22px}
-  .sources a{font-size:8.5px;line-height:1.5;color:var(--muted-2);transition:color .2s ease}
-  .sources a:hover{color:var(--gold)}
-  .sources a::before{content:"↗";font-size:7px;margin-right:5px;color:#555b56}
-  .disclaimer{margin-top:24px;padding-top:15px;border-top:1px solid var(--line);font-size:8px;line-height:1.7;color:#60655f}
+  .footer-index h4{font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:var(--muted);font-weight:400;margin-bottom:12px;text-transform:uppercase}
+  .footer-index-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 22px}
+  .footer-index a{font-size:8.5px;line-height:1.5;color:var(--muted-2);transition:color .2s ease}
+  .footer-index a:hover{color:var(--gold)}
+  .footer-index a::before{content:"→";font-size:7px;margin-right:5px;color:#555b56}
+  .footer-note{margin-top:15px;max-width:380px;font-size:8px;line-height:1.7;color:#60655f}
   .toast-wrap{position:fixed;right:22px;bottom:22px;z-index:100;display:grid;gap:8px;pointer-events:none}
   .toast{
     min-width:230px;max-width:340px;padding:11px 14px;border:1px solid var(--line-strong);
@@ -618,6 +641,8 @@
     .hero-side{min-height:220px}
     .hero-quick{grid-template-columns:repeat(4,1fr)}
     .trend-grid,.forecast-grid,.news-grid,.watch-grid,.footer-grid{grid-template-columns:1fr}
+    .data-grid{grid-template-columns:1fr}
+    .source-register{border-right:0;border-bottom:1px solid var(--line)}
     .stats-card{display:grid;grid-template-columns:1fr 1fr;gap:0 25px}
     .stat-main{grid-column:1/-1;padding-bottom:20px}
     .stat-pair{padding-top:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
@@ -714,7 +739,13 @@
     .input-wrap{min-width:calc(50% - 4px)}
     .event-row{grid-template-columns:58px 1fr;gap:10px}
     .footer-grid{gap:30px}
-    .sources-grid{grid-template-columns:1fr}
+    .source-register,.disclaimer-panel{padding:20px 18px}
+    .src-row{grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:start}
+    .src-name{grid-column:1;grid-row:1;font-size:11px}
+    .src-freq{grid-column:2;grid-row:1;justify-self:end;margin-top:1px}
+    .src-desc{grid-column:1/-1;grid-row:2;font-size:10px;line-height:1.75}
+    .disclaimer-panel p,.disclaimer-list li{font-size:10px}
+    .footer-index-grid{grid-template-columns:1fr}
     .footer-meta{gap:8px}
     .footer-meta span{padding-right:8px}
     .toast-wrap{left:16px;right:16px;bottom:16px}
@@ -752,6 +783,7 @@
         <a href="#drivers">关键因素</a>
         <a href="#forecast">机构预测</a>
         <a href="#news">市场动态</a>
+        <a href="#sources">数据来源</a>
       </nav>
       <div class="header-meta">
         <span class="status-light" id="headerStatus" aria-hidden="true"></span>
@@ -1205,6 +1237,88 @@
         </article>
       </div>
     </section>
+
+    <!-- DATA SOURCES & DISCLAIMER -->
+    <section id="sources" class="container section" aria-labelledby="sourcesTitle">
+      <div class="section-heading reveal">
+        <div>
+          <div class="section-index">05 / DATA &amp; DISCLAIMER</div>
+          <h2 class="section-title" id="sourcesTitle">数据来源与<em>免责声明</em></h2>
+        </div>
+        <p class="section-lead">实时行情每 60 秒刷新；历史、持仓与机构观点按各自发布节奏更新。所有数据口径与使用限制说明如下。</p>
+      </div>
+
+      <div class="panel data-panel reveal">
+        <div class="data-grid">
+          <div class="source-register">
+            <div class="data-head">
+              <h3>数据来源与更新频率</h3>
+              <span class="mini-label">SOURCE / FREQUENCY</span>
+            </div>
+
+            <div class="src-row">
+              <div class="src-name">现货黄金 / 白银<span>XAU · XAG / SPOT</span></div>
+              <div class="src-desc">实时价格、涨跌幅、金银比与页面标题取自 <a href="https://gold-api.com/" target="_blank" rel="noopener noreferrer">Gold-API</a> 公开行情接口。</div>
+              <span class="src-freq">60 秒</span>
+            </div>
+
+            <div class="src-row">
+              <div class="src-name">美元兑人民币<span>USD / CNY</span></div>
+              <div class="src-desc">汇率取自 <a href="https://www.exchangerate-api.com/" target="_blank" rel="noopener noreferrer">ExchangeRate-API</a>，与贵金属报价同步请求，用于人民币克价折算。</div>
+              <span class="src-freq">60 秒</span>
+            </div>
+
+            <div class="src-row">
+              <div class="src-name">近一年历史<span>MONTHLY CLOSE</span></div>
+              <div class="src-desc">2026 年月度收盘价取 <a href="https://metalapi.com/zh/symbols/XAU/history/2026" target="_blank" rel="noopener noreferrer">MetalAPI</a>，2025 年末基准取 <a href="https://goldprice.org/gold-price-today/2025-12-31" target="_blank" rel="noopener noreferrer">GoldPrice.org</a>；图表为月末收盘序列。</div>
+              <span class="src-freq">每月</span>
+            </div>
+
+            <div class="src-row">
+              <div class="src-name">央行购金 / ETF<span>WORLD GOLD COUNCIL</span></div>
+              <div class="src-desc">世界黄金协会季度《黄金需求趋势》与月度 ETF 流向报告，提供央行净购金、ETF 持仓及分项数据。</div>
+              <span class="src-freq">季度 / 月度</span>
+            </div>
+
+            <div class="src-row">
+              <div class="src-name">机构目标价<span>7 INSTITUTIONS</span></div>
+              <div class="src-desc">高盛、瑞银、花旗、摩根士丹利、摩根大通、世界银行、中金等研报，经 <a href="https://finance.jrj.com.cn/2026/11/28130959311402.shtml" target="_blank" rel="noopener noreferrer">金融界</a>、<a href="https://m.10jqka.com.cn/20261126/c682235907.shtml" target="_blank" rel="noopener noreferrer">同花顺</a>、<a href="https://news.sina.cn/bignews/insight/2026-11-26/detail-inkaaiff3679261.d.html" target="_blank" rel="noopener noreferrer">新浪财经</a>公开转述整理。</div>
+              <span class="src-freq">不定期</span>
+            </div>
+
+            <div class="src-row">
+              <div class="src-name">宏观快照<span>RATES · DXY · 10Y</span></div>
+              <div class="src-desc">加息概率、美元指数、10 年期美债收益率等为最近交易日的公开报价与媒体汇总，并非逐笔实时行情。</div>
+              <span class="src-freq">快照</span>
+            </div>
+
+            <div class="src-row">
+              <div class="src-name">新闻与日历<span>MARKET DESK</span></div>
+              <div class="src-desc">新浪财经、金融界、网易财经等公开报道；新闻按发布时间展示，未来两周事件来自公开日历。</div>
+              <span class="src-freq">事件驱动</span>
+            </div>
+
+            <p class="source-foot">页面每 60 秒自动请求一次实时接口；请求失败时保留最近一次成功报价，并在页头标注接口状态。表中频率指本页刷新节奏，不代表数据源自身的发布频率。</p>
+          </div>
+
+          <aside class="disclaimer-panel" aria-label="免责声明">
+            <div class="data-head">
+              <h3>免责声明</h3>
+              <span class="mini-label">DISCLAIMER</span>
+            </div>
+            <p><strong>本页仅用于公开信息的聚合与可视化，不构成投资建议、要约或任何形式的推荐。</strong></p>
+            <ul class="disclaimer-list">
+              <li>实时报价来自第三方公开接口，可能存在数秒至数分钟的延迟，也可能因网络或数据源故障而中断。</li>
+              <li>历史曲线采用月末收盘价，峰谷标记为媒体披露的盘中极值；不同平台的交易时段、现货/期货与报价口径不同，数值可能略有差异。</li>
+              <li>机构目标价与情景分析均为相关机构的研究观点，可能随时调整，不代表本页立场，也不构成对未来价格的承诺。</li>
+              <li>外部链接指向第三方网站，其内容、准确性与可用性由该网站负责，本页不对链接内容作担保。</li>
+              <li>黄金与贵金属交易存在价格波动风险。请根据自身风险承受能力独立决策；如需具体投资建议，请咨询持牌专业人士。</li>
+            </ul>
+            <div class="data-stamp">PAGE BUILD · 2026-12-03<br>DATA CUTOFF · 2026-12-02 · REFRESH · 60S</div>
+          </aside>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -1216,24 +1330,22 @@
         </div>
         <p class="footer-copy">一个面向中文读者的黄金市场动态看板：实时价格、近一年走势、关键驱动因素、机构目标价与事件日历。所有机构预测均为其研究观点，不代表本页立场。</p>
         <div class="footer-meta">
-          <span>BUILD · 2026-12-02</span>
+          <span>BUILD · 2026-12-03</span>
           <span>QUOTE · XAU/USD</span>
           <span>REFRESH · 60s</span>
         </div>
       </div>
-      <div class="sources">
-        <h4>DATA SOURCES &amp; REFERENCES</h4>
-        <div class="sources-grid">
-          <a href="https://gold-api.com/" target="_blank" rel="noopener noreferrer">Gold API · 实时金价</a>
-          <a href="https://www.exchangerate-api.com/" target="_blank" rel="noopener noreferrer">ExchangeRate-API · 汇率</a>
-          <a href="https://metalapi.com/zh/symbols/XAU/history/2026" target="_blank" rel="noopener noreferrer">MetalAPI · 2026 月度数据</a>
-          <a href="https://goldprice.org/gold-price-today/2025-12-31" target="_blank" rel="noopener noreferrer">GoldPrice · 2025 年末价格</a>
-          <a href="https://www.gold.org/goldhub/data/global-gold-backed-etf-holdings-and-flows" target="_blank" rel="noopener noreferrer">WGC · 黄金 ETF 流向</a>
-          <a href="https://finance.jrj.com.cn/2026/11/28130959311402.shtml" target="_blank" rel="noopener noreferrer">金融界 · 七大投行预测</a>
-          <a href="https://m.10jqka.com.cn/20261126/c682235907.shtml" target="_blank" rel="noopener noreferrer">同花顺 · 2027 机构展望</a>
-          <a href="https://news.sina.cn/bignews/insight/2026-11-26/detail-inkaaiff3679261.d.html" target="_blank" rel="noopener noreferrer">新浪财经 · 目标价分歧</a>
+      <div class="footer-index">
+        <h4>INDEX / 页面导航</h4>
+        <div class="footer-index-grid">
+          <a href="#market">实时行情</a>
+          <a href="#trend">一年走势</a>
+          <a href="#drivers">关键因素</a>
+          <a href="#forecast">机构预测</a>
+          <a href="#news">市场动态</a>
+          <a href="#sources">数据来源与免责声明</a>
         </div>
-        <p class="disclaimer">数据口径提示：实时价来自公开行情接口，可能存在数秒至数分钟延迟；历史月线为月末收盘价，峰谷为媒体披露的盘中极值；不同平台报价因交易时段、现货/期货及数据源不同而存在差异。本页内容仅供信息参考，不构成任何投资、购金或交易建议。市场有风险，决策需独立判断。</p>
+        <p class="footer-note">完整的数据来源、更新频率与免责声明，见上方「05 / DATA &amp; DISCLAIMER」区块。</p>
       </div>
     </div>
   </footer>
